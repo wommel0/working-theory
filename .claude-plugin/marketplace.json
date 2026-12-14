@@ -1,0 +1,16 @@
+{
+  "name": "working-theory",
+  "description": "Skills that help adapt Working Theory, an AI-assisted change flow (Proof) with an explore mode (Sketch), to a specific project.",
+  "owner": {
+    "name": "wommel0"
+  },
+  "plugins": [
+    {
+      "name": "theory",
+      "source": "./skills",
+      "description": "Try Working Theory in chat, trace a question, map an existing project or resume a change from local evidence. Analyze team needs and install selected daily skills.",
+      "version": "0.1.0",
+      "license": "MIT"
+    }
+  ]
+}

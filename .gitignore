@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+/.vscode/settings.json
+/GNUmakefile
+/.mdserve.pid
+/.mdserve.log
