@@ -50,7 +50,16 @@ VERSION_LINE = re.compile(r"^\*\*(.+?v\d+\.\d+.*?)\*\*\s*$", re.MULTILINE)
 
 
 def source_files():
-    return sorted(p for p in SRC.rglob("*") if p.is_file())
+    return sorted((p for p in SRC.rglob("*") if p.is_file()), key=lambda p: p.relative_to(SRC).as_posix())
+
+
+def portable(data):
+    """Bytes with LF line endings, so a Windows checkout hashes and compares like any other."""
+    return data if b"\0" in data else data.replace(b"\r\n", b"\n")
+
+
+def write(path, text):
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def rewrite_links(text, src_file):
@@ -72,7 +81,7 @@ def content_hash(files):
     for path in files:
         digest.update(path.relative_to(SRC).as_posix().encode())
         digest.update(b"\0")
-        digest.update(path.read_bytes())
+        digest.update(portable(path.read_bytes()))
         digest.update(b"\0")
     return digest.hexdigest()[:12]
 
@@ -118,7 +127,7 @@ def template_copies(plugin_root):
         out.parent.mkdir(parents=True, exist_ok=True)
         note = TEMPLATE_NOTE.format(source=source, used_by=used_by, version=versions[source.split("/", 1)[0]])
         text = reduce_links((SRC / source).read_text(encoding="utf-8"), lambda t: not is_relative(t) or t.startswith("#"))
-        out.write_text(note + text, encoding="utf-8")
+        write(out, note + text)
 
 
 def generate(dest):
@@ -131,10 +140,10 @@ def generate(dest):
         target = dest / path.relative_to(SRC)
         target.parent.mkdir(parents=True, exist_ok=True)
         if path.suffix == ".md":
-            target.write_text(rewrite_links(path.read_text(encoding="utf-8"), path), encoding="utf-8")
+            write(target, rewrite_links(path.read_text(encoding="utf-8"), path))
         else:
             shutil.copyfile(path, target)
-    (dest / "BUNDLE.md").write_text(bundle_note(files), encoding="utf-8")
+    write(dest / "BUNDLE.md", bundle_note(files))
     escaping = list(escaping_links(dest))
     if escaping:
         sys.exit("\n".join(escaping))
@@ -142,7 +151,7 @@ def generate(dest):
 
 
 def snapshot(root):
-    """Every entry below root (hidden ones and symlinks included) with its type and bytes."""
+    """Every entry below root (hidden ones and symlinks included) with its type and content."""
     entries = {}
     for folder, dirs, names in os.walk(root):
         for name in dirs + names:
@@ -153,7 +162,7 @@ def snapshot(root):
             elif path.is_dir():
                 entries[rel] = ("dir", None)
             elif path.is_file():
-                entries[rel] = ("file", path.read_bytes())
+                entries[rel] = ("file", portable(path.read_bytes()))
             else:
                 entries[rel] = ("other", None)
     return entries
@@ -187,7 +196,7 @@ def main():
             template_copies(Path(tmp))
             for target, _ in TEMPLATE_COPIES.values():
                 current = PLUGIN / target
-                if current.is_symlink() or not current.is_file() or current.read_bytes() != (Path(tmp) / target).read_bytes():
+                if current.is_symlink() or not current.is_file() or portable(current.read_bytes()) != portable((Path(tmp) / target).read_bytes()):
                     diffs.append(f"differs: {target}")
         if diffs:
             print("Generated files are out of date. Run: make bundle")

@@ -1,6 +1,6 @@
-# Conventions for the Working Theory analysis skills
+# Conventions for the Working Theory analysis
 
-The eight analysis skills use these conventions. The standalone skills `try`, `assist`, `init` and `resume` work independently. Use the project guide (`docs/working-theory/project.md` or an existing overview) for pointers only. It grants no consent. Keep it separate from the analysis status file.
+The steps of the `analyze` skill use these conventions. The skills `change`, `try`, `assist`, `init` and `resume` work independently. Use the project guide (`docs/working-theory/project.md` or an existing overview) for pointers only. It grants no consent. Keep it separate from the analysis status file.
 
 ## What the analysis is for
 
@@ -15,17 +15,17 @@ The analysis finds out which parts of Working Theory (Sketch and Proof) would he
 
 - **Concept bundle.** See [BUNDLE.md](../theory/BUNDLE.md) for the file list, versions and bundle hash. Read only the sections the current step needs.
 - **Evidence recipes:** [evidence-sources.md](evidence-sources.md).
-- **Templates:** each skill's templates are in its own folder.
+- **Templates:** in the `templates/` folder of the `analyze` skill.
 
 Cite the concept by file and heading, for example `proof/05-profiles.md › Settings`.
 
 ## The analysis folder
 
-The default is `docs/working-theory/` in the target project. The `start` skill confirms it.
+The default is `docs/working-theory/` in the target project. The `start` step confirms it.
 
 | File | Content | Written by |
 |---|---|---|
-| `README.md` | Status: project, scope, consent, bundle version, step table, open questions | `start`, updated by every skill |
+| `README.md` | Status: project, scope, consent, bundle version, step table, open questions | `start`, updated by every step |
 | `01-project-scan.md` | Inventory from the project's artifacts | `scan` |
 | `02-walkthroughs/<id>-<slug>.md` | One recent change, walked through | `walkthrough`, one file per change |
 | `03-project-context.md` | What people know that artifacts don't show | `interview` |
@@ -38,7 +38,7 @@ The default is `docs/working-theory/` in the target project. The `start` skill c
 **Finding the status file:**
 1. Use the analysis folder the user supplied for this project, including an external folder. Otherwise try `docs/working-theory/` in the active project.
 2. Match the first line of that folder's `README.md` exactly against `<!-- theory-analysis: v1 -->`. Preserve unrelated files. On a match, read only the opening table through `Concept bundle` to establish access. Keep the question, example, findings and open questions below that table.
-3. If there is no match, ask whether to resume at another exact path or start a new analysis. Check a supplied path the same way. For a new analysis, use the Working Theory `start` skill and choose a folder with no existing README. Do not scan other project files to discover an analysis.
+3. If there is no match, ask whether to resume at another exact path or start a new analysis. Check a supplied path the same way. For a new analysis, use the `start` step and choose a folder with no existing README. Do not scan other project files to discover an analysis.
 4. Before reading the rest of the status file, other outputs, or any evidence, match the recorded project, repository scope and approved AI recipient to this session. Check current Shared expectations and Data sent to AI tools in the project settings named by the user or project, the default `docs/working-theory/theory-settings.md`, and any custom settings linked from authorized entry points. Read only the policy needed for this check. Repeat for related repositories before accessing them. Apply the intersection of recorded consent, current policy, and tool permissions, including to saved analysis material. Clearance for one source or recipient does not extend to another.
 5. If the recipient is missing (including older status files), different, or unclear, or current rules limit access, pause affected reads. Use a summary cleared for this session or obtain a current decision from the responsible owner. Where consent has changed, `start` records the new decision with its scope, recipient, role and date before the analysis continues. A recorded grant never overrides current policy.
 

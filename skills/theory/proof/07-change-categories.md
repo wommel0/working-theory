@@ -93,7 +93,7 @@ An incident with ongoing user or business impact.
 **The shortened fix path,** where a code or configuration fix is still needed right away:
 
 - focused review of the fix and the actual scope. Use AI only when appropriate and cleared. If required but unavailable, keep the check pending unless validly deferred.
-- a second person looks at the change, even briefly, such as the on-call peer;
+- a second person looks at the change, even briefly, such as the on-call peer. With the [solo setting](05-profiles.md#when-one-person-does-everything), the owner takes a deliberate second look;
 - the reproduction test and a regression check of the critical path;
 - a minimal record: incident link, reason, scope check, what ran;
 - acceptance of this version by the decision owner, or by the on-call authority the project names for incidents. Evidence still covers the reach; only its depth is deferred.

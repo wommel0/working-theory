@@ -103,7 +103,7 @@ The [starter dashboard](../../theory/proof/06-measuring.md#a-starter-dashboard),
 
 ## First steps
 
-1. **Take a baseline** from the last weeks of PRs (`/theory:baseline`), so later changes can be compared.
+1. **Take a baseline** from the last weeks of PRs (`/theory:analyze baseline`), so later changes can be compared.
 2. **Seed the component map** in the week of 9 November, once Security had cleared code, tickets and CI results for the team's AI tools (6 November). Include assumptions and what others operate.
 3. **Write the kit contract page** and start the conformance suite from the TypeScript kit's tests.
 4. **Set profiles and grades** (13 November): the grade in the PR template, backup owners in `CODEOWNERS`.

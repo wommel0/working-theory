@@ -1,4 +1,4 @@
-<!-- Working Theory document template 0.1.1 · for proof-qed · from Proof v0.1.0, 01-flow.md › QED (acceptance includes the way out), 07-change-categories.md › 6. Configuration and infrastructure, 8. Data and schema migration. For changes with runtime reach. Short changes can use the Working's Decision section instead. The decision line is written by the decision owner. -->
+<!-- Working Theory document template 0.2.0 · for proof-qed · from Proof v0.1.0, 01-flow.md › QED (acceptance includes the way out), 07-change-categories.md › 6. Configuration and infrastructure, 8. Data and schema migration. For changes with runtime reach. Short changes can use the Working's Decision section instead. The decision line is written by the decision owner. -->
 
 # Rollout and acceptance: <change id>
 
@@ -33,4 +33,4 @@ Changed after a check? [no / yes: … → revisited: …]
 
 [accepted / needed first: …] — [decision owner], [date]
 
-Production approval: [independent approver or authorized alternative, policy and validity, covered artifact, environment and approval link / pending before release / no production release]
+Production approval: [independent approver, owner with the solo setting or other authorized alternative, policy and validity, covered artifact, environment and approval link / pending before release / no production release]

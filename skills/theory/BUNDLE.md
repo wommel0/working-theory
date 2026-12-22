@@ -3,7 +3,7 @@
 Generated from `theory/` in the Working Theory repository by `tools/bundle_theory.py`.
 Don't edit these files here: change `theory/` and run `make bundle`.
 
-- Bundle hash: `f3e5706521fd`
+- Bundle hash: `79242dfe772e`
 - proof: Proof v0.1.0 · 14 Dec 2026
 - sketch: Sketch v0.1.0 · 14 Dec 2026
 - Links and images that point outside `theory/` are reduced to their text.

@@ -1,4 +1,4 @@
-<!-- Working Theory document template 0.1.0 · for proof-kickoff, proof-qed · from Proof v0.1.0, 07-change-categories.md › 4. Urgent fix, 5. Urgent requirement, Expedited paths. Keep it with the Working, or as a section of it. -->
+<!-- Working Theory document template 0.2.0 · for proof-kickoff, proof-qed · from Proof v0.1.0, 07-change-categories.md › 4. Urgent fix, 5. Urgent requirement, Expedited paths. Keep it with the Working, or as a section of it. -->
 
 # Expedited change: <change id>
 
@@ -24,7 +24,7 @@ List only the work the chosen path actually shortens. The person authorized to a
 | Reproduction test kept | | | | [date] | | [ ] |
 | Post-incident review, lessons fed back | | | | [date] | | [ ] |
 
-A second person looked at the change: [role] · Version accepted by: [decision owner or on-call authority] · Production deployment approved by: [role, link]
+A second person looked at the change: [role, or owner review with the solo setting] · Version accepted by: [decision owner or on-call authority] · Production deployment approved by: [role, link]
 
 ## Risk acceptance (urgent requirement with reduced checks)
 

@@ -22,13 +22,35 @@ Start with the organization's requirements and the harm a change could cause. Us
 | Which steps may run unattended | Enforceable limits, observability, fallback and evidence from past runs |
 | Access and AI test permissions | Data and effects in the particular environment, even for prototypes |
 
+## How finished it has to be
+
+Between a throwaway sketch and a production release lies a product that is built properly but still early. Say which one applies, for the project or for an area.
+
+- **Early.** Nobody outside the team relies on it yet. A change needs sound structure, tests for the rules that matter and a list of known limits. Polish, rare cases, compatibility with earlier versions and rollout plans can wait. The owner often judges by trying it.
+- **Production.** People or data depend on it. Evidence covers the reach, including compatibility, rollout and recovery.
+
+Early lowers the expected polish. It relaxes none of the [guarantees](README.md#where-enforcement-lives) that apply, such as data clearance, honest evidence and accountable acceptance. Moving an area to production is a change of its own, starting from the known limits.
+
+## When one person does everything
+
+With a single person on the project, nobody independent can review. Requiring it would block every change or invite a pretended review. Decide this once and record it in the project settings, with who decided and when. Without that record, the default of independent review applies.
+
+With the solo setting, the owner's own review takes the place of every independent or second-person review in this guide, including protected configuration, urgent fixes and production approval.
+
+- **The owner reads the actual change,** above all what an agent wrote, and accepts that version. An agent can't give this approval or turn the setting on.
+- **Records say "owner review",** never "independent review".
+- **A fresh AI review is optional.** It can find mistakes but isn't a second person.
+- **Other checks stay,** such as data clearance, secret detection, required tests and a way back. Production approval remains an explicit decision.
+- **Outside obligations stay.** A regulation, customer or organization that demands independent approval still needs it.
+- **It ends when a second person joins.** Then decide again who reviews what.
+
 ## Production authorization
 
 **Default.** Require explicit approval of the candidate and environment by a person independent of the author. For a bot-built release the approver must be independent of the automation owner. Reuse an existing approval when it covers what ships. A batch can name several immutable artifacts.
 
 **Alternative only by policy.** When binding obligations permit, the authorized policy owner may name a different human approver for a bounded class. Use the [same policy record](#automating-steps). Include eligibility, exclusions, evidence, environment, enforcement and expiry. Check it at release. A proposed rule, personal preference or automatic merge grants no authority. Missing, expired or out-of-scope alternatives restore the default. Hold the release if authority is unclear.
 
-For a genuinely solo project whose maintainer owns release policy, a standing rule in the release notes can suffice. For example, “Until 30 June I may approve reversible copy-only releases to my own site. Check the diff, preview and rollback link against each build ID. Exclude data, configuration and behavior changes. Review every release at renewal. Otherwise require independent approval.” Adopt the rule separately before relying on it. It cannot waive independent approval imposed elsewhere or relax protected controls.
+For a project with one person, use the [solo setting](#when-one-person-does-everything).
 
 **During rollout.** When an artifact is rebuilt, pause the affected rollout. Identify versions already live, check compatibility while both versions run and verify the recovery path. The release owner resumes only once the new digest is covered. Unaffected stages retain approval only if their dependencies and assumptions still hold. Even without a merge, an authorized person can cover acceptance and release in one decision if eligible for both. See [QED](01-flow.md#qed).
 

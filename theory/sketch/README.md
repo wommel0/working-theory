@@ -10,6 +10,8 @@ Choose feedback and coaching that fit the question. Apply the [safeguards](#safe
 
 Sketch helps the team try and discard ideas. [Proof](../proof/README.md) establishes the evidence and ownership needed to accept a production change.
 
+What separates the two is what happens to the code, not how it feels to try it. Sketch code enters the product only after a [review of what to keep](#hand-over-to-proof). An [early version](../proof/05-profiles.md#how-finished-it-has-to-be) built in Proof is the product, even if it is still rough.
+
 When intent is clear, start in Proof. The [kickoff](../proof/01-flow.md#kickoff) can be a line or two, but check clearance before sending material to an agent. Both modes can use [improvement rounds](#the-ai-improvement-round).
 
 ## Principles
@@ -42,6 +44,14 @@ flowchart TD
 - **Use realistic but safe data:** synthetic or anonymized, integrations stubbed, no production credentials ([safeguards](#safeguards)).
 - **Time-box each round.** If a version takes much longer than the box, the question is probably too big.
 
+#### Where the sketch lives
+
+- **On a branch** when the question needs the existing product and the project uses git. Change the product in place instead of copying it. A separate worktree lets other work continue.
+- **In its own folder or outside the code** when the question can be answered apart from the product.
+- **As a copy** only without version control.
+
+A branch separates code, not effects, so the [safeguards](#safeguards) still apply. Keep the Sketchbook where it survives the branch. Don't merge a sketch branch as it is.
+
 ### Get feedback
 
 Choose the source by the question, and combine them as the exploration matures.
@@ -68,13 +78,14 @@ Once an iteration works, the developer can ask for an improvement round before d
 - **What it looks at:** the current version against the question: usability and flow, simplifications, missed cases and error paths, alternative approaches, first-time-user stumbles, and, where relevant, performance, accessibility, and operability.
 - **What it returns:** a short, ranked list, capped at about five. Each proposal has a reason, the expected benefit, a rough effort, and whether it stays within the current question. Proposals, not code changes.
 - **The decision owner chooses** which improvements to pursue. Keep only consequential deferrals. Taking a proposal outside the current question is a deliberate change of direction.
-- **Stop** when a round yields nothing worth taking, or the question is answered. Polishing a prototype that will be rebuilt is waste.
+- **Stop** when a round yields nothing worth taking, or the question is answered. Polishing a prototype beyond its question is waste.
 - **Tune it.** Note which kinds of proposals get taken, and drop or reword the prompt for kinds that are almost always rejected.
 
 The same round works inside Proof's [build loop](../proof/01-flow.md#build-loop), where proposals stay within the agreed scope. There it is part of building, not a replacement for the review loop.
 
 ### Decide
 
+- **Return to the question.** Did this round answer it, and is it still the question? Feedback often drifts to another one. Notice it and choose.
 - **After each round, the decision owner decides:** next iteration, new question, stop, or hand over to Proof. For an exploration the developer runs alone, that is the developer.
 - **Share decisions others depend on.** For private trials, personal notes are enough. When others need the result, use an existing ticket or the [Sketchbook](templates/sketchbook.md). Share the question, observation, decision and uncertainty. For a handover include a version they can inspect and a next step.
 - **Keep the record findable,** like a Working, where people and agents look for earlier work in the same area. Stopped explorations matter as much as handed-over ones: they show what was tried and why it was dropped. Before starting, look for earlier explorations of the same idea.
@@ -84,7 +95,7 @@ The same round works inside Proof's [build loop](../proof/01-flow.md#build-loop)
 
 - **State what to build and why, with its evidence:** the question answered, who or what answered it, and any assumption the next decision depends on. For example: "Two support agents found the right account using the prototype. Whether the lookup saves time on live cases remains open."
 - **Carry it into the Working.** The same ticket can serve both purposes. Put the desired behavior and how to recognize it in Intent, constraints in Scope and a link to the observation in Evidence. Leave open assumptions visible in Current state. If the records are separate, point the exploration’s Decision to the change. Keep implementation progress there and lasting behavior in the project docs.
-- **Start from the learning.** Rebuild by default. If prototype code is worth retaining, put it through the same review and acceptance as any other proposed change.
+- **Start from the learning, and decide about the code part by part.** Knowing the answer, would you write it this way? Keep what you would, rework or rewrite what you wouldn't, and drop the rest. Decide before other code builds on it, because that is when a rewrite is cheapest. Be strictest with data shapes, interfaces and module boundaries. What you keep goes through the same review and acceptance as any other change.
 - **Hand large results over as several reviewable changes,** not one.
 
 ## Safeguards

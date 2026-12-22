@@ -1,8 +1,8 @@
 # Document and text templates
 
-**Template catalog 0.1.2**
+**Template catalog 0.2.0**
 
-Use these prompts in the team's existing tools, with or without the [skills](../README.md). Project copies live in `docs/working-theory/templates/` by default. Change the parts marked **[adjust]** to fit the project.
+Use these prompts in the team's existing tools, with or without the [change skill](../README.md), whose steps use them. Project copies live in `docs/working-theory/templates/` by default. Change the parts marked **[adjust]** to fit the project.
 
 ## How short can it be?
 
@@ -52,11 +52,11 @@ Keep limits, responsible roles and required evidence visible. Link details once.
 | QED | [lessons.md](lessons.md) | Lessons by kind, proposed agent-instruction changes, follow-ups | `proof-qed` |
 | QED | [adr.md](adr.md) | Lightweight architecture decision record for lasting knowledge | `proof-qed`, `proof-context-map` |
 | Context Window | [component-map.md](component-map.md) | The one-page architecture map: components, connections, deliberate decisions, context gaps found in reviews | `proof-context-map` |
-| Agent setup | [agent-instructions.md](agent-instructions.md) | Optional project instructions for installed skills | Working Theory adopt skill |
+| Agent setup | [agent-instructions.md](agent-instructions.md) | Optional project instructions for the change skill | `adopt` step of the analyze skill |
 
 ## Where they go in a project
 
-The command-line installer copies the selected daily skills’ documents to `docs/working-theory/templates/`. The adopt skill can also place the following integrations with confirmation.
+The command-line installer copies the documents of the change skill's steps to `docs/working-theory/templates/`. The `adopt` step of the [analyze skill](../../skills/analyze/SKILL.md) can also place the following integrations with confirmation.
 
 | Template | Placement when adopted | Setting |
 |---|---|---|
@@ -70,7 +70,7 @@ Keep project records, experiments and maps at the locations agreed in settings. 
 ## Adjusting
 
 - **Change the format in the project copy.** Skills use the local copy where available and can fall back to their own prompts.
-- **Briefs are prompts** ([reviewer brief](../proof-review/SKILL.md#reviewer-brief-adjust), `improvement-round.md`). Changing them changes what the AI does, so review those changes like code and check the review measures afterwards.
+- **Briefs are prompts** ([reviewer brief](../../skills/change/steps/proof-review.md#reviewer-brief-adjust), `improvement-round.md`). Changing them changes what the AI does, so review those changes like code and check the review measures afterwards.
 - **Texts addressed to people** (consent, invitation, prototype notice, risk acceptance) may need review by whoever owns data protection or legal wording.
 - **Keep useful sections.** Remove unused prompts when no reader, control or retention rule depends on them.
 - **Generated templates.** In the Working Theory repository, `make bundle` generates `working.md` and `sketchbook.md` from the concept.

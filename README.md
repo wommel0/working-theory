@@ -19,6 +19,7 @@ Together these answers form [the Working](theory/proof/04-working.md). Compare a
 | I want to… | Start here |
 |---|---|
 | Understand a large existing solution | [Trace one operation across components](theory/proof/02-context-window.md#getting-oriented-in-a-large-solution). See the [multi-repository commands](skills/README.md#one-solution-with-many-components) and a [worked guide](examples/shipping-hub/project.md). |
+| Know which way of working fits | [Choose a route](theory/shared.md#choose-a-route) compares a direct fix, Sketch and Proof. With tools, the [change skill](skills/README.md#guide-a-change) picks one and suggests each next step. |
 | Find out what to build | [Sketch](theory/sketch/README.md) covers experiments, feedback and the [Sketchbook](theory/sketch/templates/sketchbook.md). |
 | Deliver a change | [Proof](theory/proof/README.md) covers [applicable requirements](theory/proof/README.md#where-enforcement-lives), [review and acceptance](theory/proof/01-flow.md) and [profiles for different risks](theory/proof/05-profiles.md). |
 | Hand work over or pick it up | [Continue without the author](theory/proof/04-working.md#continuing-without-the-author) covers what to leave behind and how to pick work up. With tools, draft a handover [in chat](skills/README.md#try-one-change) or [resume from local evidence](skills/README.md#pick-up-a-change). |

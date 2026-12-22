@@ -28,6 +28,19 @@ In a small team the same people may hold all three responsibilities. In a larger
 
 For example, the organization requires an independent production approval tied to what ships. One team uses a release approval covering a batch of image digests. Another uses a peer approval tied to one immutable build where policy permits. Both can show who approved what. Neither needs to prescribe how developers prompt their agents. If the policy specifies a particular sign-off, the team implements it or takes a proposed alternative to its owner.
 
+## Choose a route
+
+Pick the lightest way of working that still answers the open questions. Change it when the work shows something new.
+
+| Situation | Try |
+|---|---|
+| Small and clear, such as a simple bug or a few dependency updates | Change it, check it, and let the commit or PR be the record |
+| Clear, with more reach or several parts | [Proof](proof/README.md), with the practices that fit the risk |
+| Open what to build, or something people must try before they can judge it | [Sketch](sketch/README.md) first, then Proof for what holds |
+| Nothing exists yet | Settle the purpose, the decision owner and data clearance. Then sketch the most important open question. |
+
+Size alone doesn't decide. A one-line configuration change can need a staged rollout, and a large refactoring with a clear goal needs no sketch. Ask what is still undecided, how far the effect reaches and [how finished](proof/05-profiles.md#how-finished-it-has-to-be) the result has to be.
+
 ## Personal preferences
 
 Set preferences in a conversation or private tool settings. No questionnaire or shared personnel profile is needed. A developer can ask for more help on one change and less on the next. Examples of instructions that work together:

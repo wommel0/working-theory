@@ -8,7 +8,7 @@
     {
       "name": "theory",
       "source": "./skills",
-      "description": "Try Working Theory in chat, trace a question, map an existing project or resume a change from local evidence. Analyze team needs and install selected daily skills.",
+      "description": "Guide a change from request to result with a fitting route and suggested next steps. Analyze how a team works, map an existing project, trace a question or resume a change.",
       "version": "0.1.0",
       "license": "MIT"
     }

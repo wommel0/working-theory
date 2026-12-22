@@ -32,4 +32,6 @@ If several changes fit, name the choices and ask only what distinguishes them. I
 
 Follow applicable project checks. If authorized to update the handover, keep its existing headings. In a Working, replace stale text and put the next step under **Current state**. Update **Evidence** with the actual check or gap. Start with one line per changed answer. Expand for risks or obligations the next person needs. Preserve prior evidence and decisions through links where possible. Leave the guide as a pointer.
 
+If the next step is unclear or the approach no longer fits, point to the Working Theory change skill, which chooses a route.
+
 Keep the reply short. Say what changed, which version someone else could pick up (including any staged copy that differs from your fix) and what remains. Cite only sources you checked. Keep the decision owner distinct from the ticket or recipient of a handover. Never infer approval rights or new prerequisites from a link.

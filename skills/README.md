@@ -1,12 +1,12 @@
 # Working Theory skills
 
-Use [five prompts](theory/proof/templates/working.md) in an existing ticket or PR, or add an agent for help. Start with one task. [Daily skills](#add-only-the-skills-you-use) and [project analysis](#the-analysis) are optional.
+Use [five prompts](theory/proof/templates/working.md) in an existing ticket or PR, or add an agent for help. Start with one task. The [change skill](#guide-a-change) and [project analysis](#the-analysis) are optional.
 
 ## Try one change
 
 From the target project root, choose one setup.
 
-On any agent with file access, you can ask it to follow the [trial skill](skills/try/SKILL.md) directly. For automatic discovery on another Agent Skills client, use the [custom installer target](#add-only-the-skills-you-use).
+On any agent with file access, you can ask it to follow the [trial skill](skills/try/SKILL.md) directly. For automatic discovery on another Agent Skills client, use the [custom installer target](#install-it-in-a-project).
 
 **Claude Code** loads the plugin directly from this checkout, for this session only. Pass the flag again in each new session, or [install the plugin](#loading-the-claude-code-plugin).
 
@@ -28,7 +28,7 @@ The [trial](skills/try/SKILL.md) uses only what you share in chat. The note shou
 
 ## Onboard an existing project
 
-The Claude Code plugin includes all four standalone skills: try, assist, init and resume. For Codex, add the other three from the project root or select just the ones you need. Start a new session after installing.
+The Claude Code plugin includes all four standalone skills: try, assist, init and resume. For a project that doesn't exist yet, start with [change](#guide-a-change). For Codex, add the other three from the project root or select just the ones you need. Start a new session after installing.
 
 ```bash
 python3 /path/to/working-theory/skills/install.py codex theory-assist theory-init theory-resume
@@ -85,51 +85,68 @@ $theory-resume Continue the CSV fix. Run the local tests and draft the ticket up
 
 The first request stays read-only. The second asks for action within existing permissions. Acceptance and deployment still need the appropriate authority.
 
+## Guide a change
+
+[Change](skills/change/SKILL.md) is the starting point for daily work. Say what you want. It picks a route, starts and suggests what comes next. Use `/theory:change` with the Claude Code plugin, or `$theory-change` in Codex after [installing it](#install-it-in-a-project).
+
+| You say | Likely route |
+|---|---|
+| “Update our three outdated dependencies.” | Direct. Read the release notes, update, run the tests that use them. |
+| “The total is wrong when the cart is empty.” | Direct, starting with a failing test |
+| “Add the export format we agreed on with finance.” | Build. Kickoff, small steps, scope check, acceptance. |
+| “People should be able to plan their whole week.” | Sketch first, on a branch. Then review what to keep and build it. |
+| “I have an idea for a game.” | New project. Purpose and limits, then a first sketch. |
+| “What should I do next?” | Continue from the step the work has reached |
+
+The route can change on the way, for example when a simple fix turns out to change agreed behavior. You can always choose another route or ask for one step, such as `/theory:change review`.
+
+Set [Maturity](templates/theory-settings.md#building) in the settings so an early project isn't treated like a production system. See [how finished it has to be](theory/proof/05-profiles.md#how-finished-it-has-to-be).
+
 ## Make it yours
 
 State [personal preferences](theory/shared.md#personal-preferences) in chat or private instructions. For example, “I know the backend. Start with a failing case. For frontend work, explain the trade-offs and challenge my first idea.” [Project settings](templates/theory-settings.md#shared-expectations) hold shared requirements and controls. Personal instructions cannot grant access or skip a required check.
 
-## Add only the skills you use
+## Install it in a project
 
-Choose from [12 daily skills](templates/README.md#which-template-for-which-step) and their [document templates](templates/docs/README.md). Run the [installer](install.py) with Python 3 from the target project root. It uses the standard library, installs the defaults and refuses a folder without `.git` unless you pass `--force`. After an [analysis](#the-analysis), the adopt skill can fill the settings from the team's decisions.
+The plugin works without this. Install `theory-change` for other agents, or when the team wants its own copy of the [steps](templates/README.md#which-step-for-what) and [document templates](templates/docs/README.md). Coming from the separate `proof-*` and `sketch-*` skills? See [replacing them](templates/README.md#replacing-the-separate-skills). Run the [installer](install.py) with Python 3 from the target project root. It uses the standard library, installs the defaults and refuses a folder without `.git` unless you pass `--force`. After an [analysis](#the-analysis), its `adopt` step can fill the settings from the team's decisions.
 
 ```bash
-# Preview a handover skill. Omit --dry-run to install.
-python3 /path/to/working-theory/skills/install.py codex proof-working --dry-run
+# Preview the installation. Omit --dry-run to install.
+python3 /path/to/working-theory/skills/install.py codex theory-change --dry-run
 
-# Install two exploration skills for Claude Code.
-python3 /path/to/working-theory/skills/install.py claude sketch-frame sketch-handover
+# Install for Claude Code, if you don't use the plugin.
+python3 /path/to/working-theory/skills/install.py claude theory-change
 
 # Install a skill into a project-local directory recognized by another agent.
-python3 /path/to/working-theory/skills/install.py custom --skills-dir path/to/skills proof-working
+python3 /path/to/working-theory/skills/install.py custom --skills-dir path/to/skills theory-change
 ```
 
-The installer copies selected skills and dependencies to `.agents/skills/` for Codex, `.claude/skills/` for Claude Code, or the project-relative directory you supply for `custom`. Use the directory your client recognizes, or point the agent to the installed `SKILL.md` directly. With no names the installer copies only `theory-try`. Daily skills also get settings and relevant templates under `docs/working-theory/`.
+The installer copies the selected skills to `.agents/skills/` for Codex, `.claude/skills/` for Claude Code, or the project-relative directory you supply for `custom`. Use the directory your client recognizes, or point the agent to the installed `SKILL.md` directly. With no names the installer copies only `theory-try`. `theory-change` also gets settings and document templates under `docs/working-theory/`.
 
 It keeps identical files and existing settings marked `theory-settings: v1`. A conflicting copy stops installation before any writes. Reconcile the differences before retrying, preserving [shared expectations](templates/theory-settings.md#shared-expectations) and decided permissions.
 
-For a first use, fill the applicable shared requirements, cleared sources, owners and record location in `docs/working-theory/theory-settings.md`. Empty clearance limits the daily and standalone skills to cleared summaries. Add optional settings as the work calls for them and enforce access in the tools. Try `$proof-working summary` in Codex or `/sketch-frame Would a sample invoice help someone spot a duplicate?` in Claude Code.
+For a first use, fill the applicable shared requirements, cleared sources, owners and record location in `docs/working-theory/theory-settings.md`. Empty clearance limits the change and standalone skills to cleared summaries. Add optional settings as the work calls for them and enforce access in the tools. Try `$theory-change working summary` in Codex or `/theory-change Would a sample invoice help someone spot a duplicate?` in Claude Code.
 
 ## The analysis
 
-Use the start skill to scope one recent change and a question about how work went. Trace that change with walkthrough, explore undocumented decisions with interview, assess reviewer context or establish a baseline. Use scan for specific gaps or a requested inventory. Propose a small trial once the evidence is sufficient. The Claude Code plugin includes all eight analysis skills. With a local install, select the analysis skills you need and use their installed names.
+[Analyze](skills/analyze/SKILL.md) looks at how the work goes, not at a single change. Say what bothers you, such as “handovers take too long”. It traces one recent change, looks for the missing pieces and ends in a small trial. It chooses the steps and reads only what you allow. Use `/theory:analyze` with the Claude Code plugin, or install it.
 
 ```bash
-python3 /path/to/working-theory/skills/install.py codex theory-start theory-walkthrough theory-interview
+python3 /path/to/working-theory/skills/install.py codex theory-analyze
 ```
 
-The installer includes the references and templates each analysis skill uses. To use the skills directly from this checkout, keep the directory layout and ask your agent to read the relevant `skills/skills/<name>/SKILL.md`.
+You can ask for one step, for example `/theory:analyze baseline`.
 
-| Installed name | Claude Code plugin | Purpose |
-|---|---|---|
-| `theory-start` | `/theory:start` | Create or resume the analysis, record scope and read consent |
-| `theory-scan` | `/theory:scan` | Inventory components, delivery, tests, documentation and controls |
-| `theory-walkthrough` | `/theory:walkthrough` | Trace a recent change and find where someone had to guess |
-| `theory-interview` | `/theory:interview` | Ask stakeholders about gaps in the available evidence |
-| `theory-context-window` | `/theory:context-window` | Compare what reviewers can discover with what the change affects |
-| `theory-baseline` | `/theory:baseline` | [Interpret supplied figures in chat](skills/baseline/SKILL.md#advice-in-chat) without setup, or establish a baseline from reports or a sample of recent changes |
-| `theory-proposal` | `/theory:proposal` | Propose first steps and record decisions and open questions |
-| `theory-adopt` | `/theory:adopt` | Install selected templates and apply confirmed project settings |
+| Step | Purpose |
+|---|---|
+| `start` | Create or resume the analysis, record scope and read consent |
+| `scan` | Inventory components, delivery, tests, documentation and controls |
+| `walkthrough` | Trace a recent change and find where someone had to guess |
+| `interview` | Ask stakeholders about gaps in the available evidence |
+| `context-window` | Compare what reviewers can discover with what the change affects |
+| `baseline` | [Interpret supplied figures in chat](skills/analyze/steps/baseline.md#advice-in-chat) without setup, or establish a baseline from reports or a sample of recent changes |
+| `proposal` | Propose first steps and record decisions and open questions |
+| `adopt` | Set up project settings, documents and a copy of the change skill. Works without an analysis too. |
 
 ### Loading the Claude Code plugin
 
@@ -141,10 +158,11 @@ The [status file and outputs](reference/conventions.md#the-analysis-folder) defa
 
 - Start records allowed sources and paths, the approved AI tool and workspace, and who can read the saved analysis. Each step checks those decisions against current policy. Levels range from user descriptions through local files and history to read-only GitHub or GitLab access. Ticket data comes from cleared exports.
 - Findings distinguish observations, reports and inferences. Review the [evidence sources](reference/evidence-sources.md) and gaps before relying on recommendations. Pull request times can only approximate the time from agreed intent to acceptance.
-- The [analysis rules](reference/conventions.md#safety-and-data) cover anonymization, secrets and temporary exports. Only adopt can change files outside the analysis folder, with confirmation for each destination. The team owns decisions.
+- The [analysis rules](reference/conventions.md#safety-and-data) cover anonymization, secrets and temporary exports. Only `adopt` can change files outside the analysis folder, with confirmation for each destination. The team owns decisions.
 
 ## Maintaining
 
 - Check the [plugin manifest](.claude-plugin/plugin.json) for the version. Update it and the [marketplace](../.claude-plugin/marketplace.json) together for a release. When changing a template, update its version and the relevant [skill](templates/README.md) or [document](templates/docs/README.md) catalog.
 - Edit `theory/` at the repository root. Run `make bundle` to refresh the [distributed copy](theory/BUNDLE.md) and the generated Working and Sketchbook templates. Only `BUNDLE.md` carries the bundle hash, which the analysis records. `make check` verifies skill-relative citations such as `../../theory/proof/README.md` › "Roles". Check shorter citations by hand when headings or bold labels change.
-- From the repository root run `make check` with PyYAML available to the system Python (`python3 -I` ignores user site-packages). It verifies generated copies, relative links, images and anchors, the skill catalog, installer dependencies, template versions against their catalogs, skill resources and cited sections, the plugin version and license, the permission manifest and the example records. Use `claude plugin validate skills` and `claude plugin validate .` for the plugin and marketplace.
+- Without `make`, for example on Windows, run the scripts listed in the [Makefile](../Makefile) with `uv run --no-project --with pyyaml python -I tools/check_templates.py` and so on.
+- From the repository root run `make check` with PyYAML available to the system Python (`python3 -I` ignores user site-packages). It verifies generated copies, relative links, images and anchors, the step catalog, the installer, template versions against their catalogs, skill resources and cited sections, the plugin version and license, the permission manifest and the example records. Use `claude plugin validate skills` and `claude plugin validate .` for the plugin and marketplace.

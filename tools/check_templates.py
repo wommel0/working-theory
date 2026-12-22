@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "skills"
 TEMPLATES = PLUGIN / "templates"
 DOCUMENTS = TEMPLATES / "docs"
+CHANGE = PLUGIN / "skills" / "change" / "SKILL.md"
+STEPS = CHANGE.parent / "steps"
 GENERATED = {"working.md", "sketchbook.md"}
 TEMPLATE_VERSION = re.compile(r"Working Theory (?:skill|document) template (\d+\.\d+\.\d+)")
 CATALOG_VERSION = re.compile(r"^\*\*Template catalog (\d+\.\d+\.\d+)\*\*", re.MULTILINE)
@@ -43,38 +45,49 @@ def catalog_version(path):
 
 def check_skills():
     catalog = TEMPLATES / "README.md"
-    listed = set(re.findall(r"\]\(([\w-]+)/SKILL\.md(?:#[^)]*)?\)", catalog.read_text(encoding="utf-8")))
-    available = {p.parent.name for p in TEMPLATES.glob("*/SKILL.md") if p.is_file()}
-    if listed - available:
-        fail(catalog, "missing skill templates: " + ", ".join(sorted(listed - available)))
-    if available - listed:
-        fail(catalog, "unlisted skill templates: " + ", ".join(sorted(available - listed)))
+    available = {p.stem for p in STEPS.glob("*.md")}
+    analyze = PLUGIN / "skills" / "analyze" / "SKILL.md"
+    analysis = {p.stem for p in (analyze.parent / "steps").glob("*.md")}
+    # The catalog and the routing skills name every step.
+    for source, available in ((catalog, available), (CHANGE, available), (analyze, analysis)):
+        listed = set(re.findall(r"\]\([./\w-]*\bsteps/([\w-]+)\.md(?:#[^)]*)?\)", source.read_text(encoding="utf-8")))
+        if listed - available:
+            fail(source, "missing steps: " + ", ".join(sorted(listed - available)))
+        if available - listed:
+            fail(source, "unlisted steps: " + ", ".join(sorted(available - listed)))
+
+    for path in sorted((PLUGIN / "skills").glob("*/steps/*.md")):
+        if path.read_text(encoding="utf-8").startswith("---"):
+            fail(path, "a step has no frontmatter, so that clients don't list it as a separate skill")
+    for path in sorted((PLUGIN / "skills").glob("*/SKILL.md")):
+        frontmatter = re.match(r"\A---\n(.*?)\n---\n", path.read_text(encoding="utf-8"), re.DOTALL)
+        if not frontmatter:
+            fail(path, "missing skill frontmatter")
+        meta = yaml.safe_load(frontmatter[1]) or {}
+        if meta.get("name") != path.parent.name:
+            fail(path, f"frontmatter name {meta.get('name')!r} doesn't match the folder name")
+        if not meta.get("description"):
+            fail(path, "missing description")
 
     catalog_at = catalog_version(catalog)
-    for root in (PLUGIN / "skills", TEMPLATES):
-        for path in sorted(root.glob("*/SKILL.md")):
-            content = path.read_text(encoding="utf-8")
-            frontmatter = re.match(r"\A---\n(.*?)\n---\n", content, re.DOTALL)
-            if not frontmatter:
-                fail(path, "missing skill frontmatter")
-            meta = yaml.safe_load(frontmatter[1]) or {}
-            if meta.get("name") != path.parent.name:
-                fail(path, f"frontmatter name {meta.get('name')!r} doesn't match the folder name")
-            if not meta.get("description"):
-                fail(path, "missing description")
-            if root == TEMPLATES:
-                match = TEMPLATE_VERSION.search(content)
-                if not match:
-                    fail(path, "missing the 'Working Theory skill template <version>' line")
-                if version(match[1]) > version(catalog_at):
-                    fail(path, f"skill template {match[1]} is newer than the template catalog {catalog_at} in {catalog.relative_to(ROOT)}")
-                line = next((s for s in content.splitlines() if s.startswith("**Document templates:**")), "")
-                names = re.findall(r"`([\w-]+\.md)`", line)
-                if not names:
-                    fail(path, "missing document template list")
-                for name in names:
-                    if not (DOCUMENTS / name).is_file():
-                        fail(path, f"missing document template {name}")
+    for path in (CHANGE, *sorted(STEPS.glob("*.md"))):
+        content = path.read_text(encoding="utf-8")
+        match = TEMPLATE_VERSION.search(content)
+        if not match:
+            fail(path, "missing the 'Working Theory skill template <version>' line")
+        if version(match[1]) > version(catalog_at):
+            fail(path, f"skill template {match[1]} is newer than the template catalog {catalog_at} in {catalog.relative_to(ROOT)}")
+        if path == CHANGE:
+            continue
+        if "(../SKILL.md#access)" not in content:
+            fail(path, "missing the link to the access rules in SKILL.md")
+        line = next((s for s in content.splitlines() if s.startswith("**Document templates:**")), "")
+        names = re.findall(r"`([\w-]+\.md)`", line)
+        if not names:
+            fail(path, "missing document template list")
+        for name in names:
+            if not (DOCUMENTS / name).is_file():
+                fail(path, f"missing document template {name}")
 
 
 def check_document_versions():
@@ -98,14 +111,16 @@ def labels(path):
 
 
 def check_skill_resources():
-    """Every skill-relative resource and cited section exists."""
-    for path in sorted((PLUGIN / "skills").glob("*/SKILL.md")):
+    """Every resource and cited section exists. Paths in steps are relative to their SKILL.md too."""
+    skills = PLUGIN / "skills"
+    for path in sorted([*skills.glob("*/SKILL.md"), *skills.glob("*/steps/*.md")]):
+        base = path.parent.parent if path.parent.name == "steps" else path.parent
         text = path.read_text(encoding="utf-8")
         for match in RESOURCE_PATH.finditer(text):
             target = match[1]
             if re.search(r"[<>*?\[\]{}]", target):
                 continue  # a placeholder or glob, not a fixed path
-            resolved = Path(os.path.normpath(path.parent / target))
+            resolved = Path(os.path.normpath(base / target))
             line = text.count("\n", 0, match.start()) + 1
             if (resolved != PLUGIN and PLUGIN not in resolved.parents) or not resolved.exists():
                 fail(path, f"line {line}: {target} doesn't resolve to a file or folder in skills/")
@@ -116,12 +131,12 @@ def check_skill_resources():
 
 
 def check_document_users():
-    """Each document template's "for ..." header names exactly the skills that list it."""
+    """Each document template's "for ..." header names exactly the steps that list it."""
     users = {}
-    for path in TEMPLATES.glob("*/SKILL.md"):
+    for path in STEPS.glob("*.md"):
         line = next((s for s in path.read_text(encoding="utf-8").splitlines() if s.startswith("**Document templates:**")), "")
         for name in re.findall(r"`([\w-]+\.md)`", line):
-            users.setdefault(name, set()).add(path.parent.name)
+            users.setdefault(name, set()).add(path.stem)
     for path in sorted(DOCUMENTS.glob("*.md")):
         if path.name == "README.md":
             continue
@@ -131,7 +146,7 @@ def check_document_users():
             continue
         named = set(re.findall(r"\b(?:proof|sketch)-[a-z-]+\b", re.sub(r"\(.*?\)", "", match[1])))
         if named != users.get(path.name, set()):
-            fail(path, f"header names {sorted(named)}, but the skills listing it are {sorted(users.get(path.name, set()))}")
+            fail(path, f"header names {sorted(named)}, but the steps listing it are {sorted(users.get(path.name, set()))}")
 
 
 def check_settings_template():

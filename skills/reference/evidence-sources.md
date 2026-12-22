@@ -64,7 +64,7 @@ Don't print author names or emails into outputs. Count instead.
 For Azure DevOps, Bitbucket, Gerrit, Jira, SAP transport systems and similar sources, ask for a cleared summary or export. Label supplied figures **reported** unless you can verify them directly. Request only the fields needed for the question.
 
 - **Walkthroughs** may need the ticket text, PR description, review comments, CI result and release date.
-- **Baselines** can use a saved report with its definitions and filters. For a sample, request repository and PR or MR number for review measures, a shared change ID for delivery measures and only the relevant events with time zones. Use the Working Theory baseline skill for selection, calculation and coverage.
+- **Baselines** can use a saved report with its definitions and filters. For a sample, request repository and PR or MR number for review measures, a shared change ID for delivery measures and only the relevant events with time zones. Use the `baseline` step for selection, calculation and coverage.
 
 ## Solutions spread over several repositories
 

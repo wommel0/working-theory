@@ -7,7 +7,7 @@ Start with applicable shared rules, clearance, roles and the Working's location.
 
 Mark permissions **decided** with the role or person and date. A proposed permission leaves the current decision or restrictive default in effect. Skills use their defaults for missing optional settings. Preserve any stricter organization or project requirement.
 
-Installed templates: <names> · template version 0.1.2 · <YYYY-MM-DD>
+Installed templates: <names> · template version 0.2.0 · <YYYY-MM-DD>
 
 ## Shared expectations
 
@@ -43,6 +43,8 @@ Name the approved tool and workspace, source and environment, and whether fresh 
 | Test function | | |
 | Exploration decision owner and handover | Developer in solo Sketch. Name the decision owner for shared exploration when applicable. | |
 
+**Independent review:** <available (default) / not possible, solo project> · <decided by, date>. With the solo setting, the owner's own review of the actual change replaces every independent or second-person review named in these settings and in the steps, including production approval. Records say "owner review". An agent can't approve or turn this on. Outside obligations still apply. The setting ends when a second person joins.
+
 Name other owners when the selected practices depend on them, including independent reviewers and automation fallback owners.
 
 ## The Working
@@ -53,9 +55,11 @@ Default format is plain Markdown. For OpenSpec, record the chosen version and pr
 
 ## Building
 
-Capture consequential decisions by default. Split a change when a reviewer cannot assess it in one sitting. The default suggestion is three repair attempts per cause. Unattended steps require a decided cap and fallback.
+**Maturity:** <early or production, per area if they differ> · <decided by, date>. Early means nobody outside the team relies on it yet. Changes need sound structure, tests for the rules that matter and a list of known limits. Polish, compatibility and rollout plans can wait. Production means people or data depend on it. Without a value, anything that may have users counts as production.
 
-Protect CI, hooks, ownership, secrets, permissions and agent configuration, including instruction files, skill and tool settings, and OpenSpec configuration and schemas. List any extra protected paths here. Changes to protected paths or host controls require a specific authorized request and independent owner review. Keep required controls in force.
+Capture consequential decisions by default. Split a change when a reviewer cannot assess it in one sitting, but keep it large enough that its owner can judge the result. The default suggestion is three repair attempts per cause. Unattended steps require a decided cap and fallback.
+
+Protect CI, hooks, ownership, secrets, permissions and agent configuration, including instruction files, skill and tool settings, and OpenSpec configuration and schemas. List any extra protected paths here. Changes to protected paths or host controls require a specific authorized request and independent owner review, or the owner's own review with the solo setting under Roles. Keep required controls in force.
 
 ## Context Window
 
@@ -75,7 +79,7 @@ For a pre-existing failure find evidence for the same check on the candidate's a
 
 Verify consequential claims, protected areas and coverage gaps. Separate peer review applies where risk or policy requires it. Record acceptance against the candidate. Risk grades are optional for individually accepted changes.
 
-Explicit approval for the candidate and environment is required for production. The default approver is independent of the author and, for bot-built releases, the automation owner. Record any authorized alternative and its expiry under Automated steps. Name observation, stop and recovery authority for runtime changes.
+Explicit approval for the candidate and environment is required for production. The default approver is independent of the author and, for bot-built releases, the automation owner. With the solo setting under Roles, the owner approves. Record any authorized alternative and its expiry under Automated steps. Name observation, stop and recovery authority for runtime changes.
 
 ## Automated steps
 
@@ -99,7 +103,7 @@ Name the profile and area where it guides choices.
 
 ## Sketch
 
-Record a time box (default one day), approved audiences and retention. Shut down shared prototypes when the exploration closes.
+Record a time box (default one day), approved audiences and retention. Name where sketches live (default: a `sketch/<slug>` branch when the question needs the product, otherwise `prototypes/<slug>/`), where a prototype may be hosted and who may open it (default: only locally). Shut down shared prototypes when the exploration closes.
 
 ## Measures
 

@@ -16,8 +16,8 @@ Start at the question that matters now. The sequence and techniques are optional
 
 **What is the cheapest useful check on the next change?** Try it, write a test, pair with a colleague, or delegate bounded work. A fresh [improvement round](../sketch/README.md#the-ai-improvement-round) can help when stuck. Choose the amount of explanation and feedback.
 
-- Keep work small enough to assess. Split by independently verifiable behavior when the next reader cannot reasonably review the whole. Watch the queue.
-- Pause before exceeding authority or changing agreed scope. Take contested behavior to its owner. An agent may edit protected configuration only on a specific authorized request, with independent review. It cannot change the rules to pass its own checks.
+- Keep work small enough to assess, but large enough that its owner can judge the result. Split by independently verifiable behavior when the next reader cannot reasonably review the whole. Watch the queue.
+- Pause before exceeding authority or changing agreed scope. Take contested behavior to its owner. An agent may edit protected configuration only on a specific authorized request, with independent review or, with the [solo setting](05-profiles.md#when-one-person-does-everything), the owner's own. It cannot change the rules to pass its own checks.
 - Record decisions that change intent, constraints or checks while the reasons are fresh. In [Current state](04-working.md#continuing-without-the-author), separate agreed next steps from proposals. Skip routine iteration notes.
 - **Cap repeated fixes.** For interactive work, three failed attempts at one cause is a useful prompt to change approach or seek help. Unattended steps require an enforced limit and a fallback owner. At the limit stop, preserve evidence and hand back.
 

@@ -14,17 +14,17 @@ DOCS = Path("docs/working-theory")
 SETTINGS = DOCS / "theory-settings.md"
 SETTINGS_MARKER = "<!-- theory-settings: v1 -->"
 TRIAL = "theory-try"
+CHANGE = "theory-change"
+ANALYZE = "theory-analyze"
+STEPS = ROOT / "skills" / "change" / "steps"
 STANDALONE = {
     f"theory-{name}": ROOT / "skills" / name / "SKILL.md"
     for name in ("try", "assist", "init", "resume")
 }
-ANALYSIS = {
-    f"theory-{name}": ROOT / "skills" / name / "SKILL.md"
-    for name in ("start", "scan", "walkthrough", "interview", "context-window", "baseline", "proposal", "adopt")
-}
-SOURCES = {p.parent.name: p for p in TEMPLATES.glob("*/SKILL.md")}
-SOURCES.update(STANDALONE)
-SOURCES.update(ANALYSIS)
+SOURCES = {name: ROOT / "skills" / name.removeprefix("theory-") / "SKILL.md" for name in (CHANGE, ANALYZE)} | STANDALONE
+# Former skills that are now steps of another one.
+MOVED = {p.stem: CHANGE for p in STEPS.glob("*.md")}
+MOVED.update({f"theory-{p.stem}": ANALYZE for p in (ROOT / "skills/analyze/steps").glob("*.md")})
 DESTINATIONS = {"codex": Path(".agents/skills"), "claude": Path(".claude/skills")}
 
 
@@ -33,24 +33,18 @@ def render(name):
     text = source.read_text(encoding="utf-8")
     if source.parent.name != name:
         text = text.replace(f"name: {source.parent.name}\n", f"name: {name}\n", 1)
-    if name in ANALYSIS:
-        text = text.replace("`../../", "`assets/")
-    return text
+    return local_paths(text) if name == ANALYZE else text
+
+
+def local_paths(text):
+    """The analysis reads the concept from its own assets folder once installed."""
+    return text.replace("`../../", "`assets/")
 
 
 def plan(names, destination):
     selected = set(names or [TRIAL])
-    if selected & {"proof-review", "proof-human-review"}:
-        selected.add("proof-scope-check")
-    if any(n.startswith("proof-") for n in selected - {"proof-improve", "proof-context-map", "proof-qed"}):
-        selected.add("proof-working")
-
-    missing = selected - SOURCES.keys()
-    if missing:
-        raise ValueError("Missing skill dependencies: " + ", ".join(sorted(missing)))
-
     files = {}
-    if selected - STANDALONE.keys() - ANALYSIS.keys():
+    if CHANGE in selected:
         settings = (TEMPLATES / SETTINGS.name).read_text(encoding="utf-8")
         files[SETTINGS] = re.sub(
             r"^Installed templates: .*", "See the project skill folders for installed names and versions.",
@@ -60,37 +54,45 @@ def plan(names, destination):
         text = render(name)
         folder = destination / name
         files[folder / "SKILL.md"] = text
-        if name in STANDALONE or name in ANALYSIS:
+        missing = [s for s in re.findall(r"\]\(\./steps/([\w-]+)\.md\)", text)
+                   if not (SOURCES[name].parent / "steps" / f"{s}.md").is_file()]
+        if missing:
+            raise ValueError(f"{name} needs missing steps: " + ", ".join(sorted(missing)))
+        if name != CHANGE:
             if name == "theory-init" and not SOURCES[name].with_name("project-template.md").is_file():
                 raise ValueError(f"{name} needs a missing resource: project-template.md")
-            for resource in sorted(SOURCES[name].parent.glob("*.md")):
+            for resource in sorted(SOURCES[name].parent.rglob("*.md")):
                 if resource.name != "SKILL.md":
-                    files[folder / resource.name] = resource.read_text(encoding="utf-8")
-            if name in ANALYSIS:
-                groups = ["reference", "theory"]
-                if name == "theory-adopt":
-                    groups.append("templates")
-                for group in groups:
+                    content = resource.read_text(encoding="utf-8")
+                    if name == ANALYZE:
+                        content = local_paths(content)
+                    files[folder / resource.relative_to(SOURCES[name].parent)] = content
+            if name == ANALYZE:
+                for group in ("reference", "theory", "templates", "skills/change"):
                     for resource in sorted((ROOT / group).rglob("*.md")):
                         asset = folder / "assets" / resource.relative_to(ROOT)
                         content = resource.read_text(encoding="utf-8")
-                        if group == "templates":
+                        if group in {"templates", "skills/change"}:
                             # Keep adoption assets out of recursive skill discovery.
                             if asset.name == "SKILL.md":
                                 asset = asset.with_name("SKILL.template.md")
-                            elif asset.name == "README.md":
+                            else:
                                 content = content.replace("/SKILL.md", "/SKILL.template.md")
                         files[asset] = content
-                for path in re.findall(r"`((?:assets/|\./)[^\s`<>]+\.md)`", text):
+                steps = [content for path, content in files.items() if path.parent == folder / "steps"]
+                for path in re.findall(r"`((?:assets/|\./)[^\s`<>]+\.md)`", "\n".join([text, *steps])):
                     if folder / path not in files:
                         raise ValueError(f"{name} needs a missing resource: {path}")
             continue
-        line = next((s for s in text.splitlines() if s.startswith("**Document templates:**")), None)
-        if line is None:
-            raise ValueError(f"{name} lists no document templates")
-        for doc in re.findall(r"`([\w-]+\.md)`", line):
-            if doc != "openspec-config.md":  # Opt-in during tailored adoption only.
-                files[DOCS / "templates" / doc] = (TEMPLATES / "docs" / doc).read_text(encoding="utf-8")
+        for source in sorted(STEPS.glob("*.md")):
+            step = source.read_text(encoding="utf-8")
+            files[folder / "steps" / source.name] = step
+            line = next((s for s in step.splitlines() if s.startswith("**Document templates:**")), None)
+            if line is None:
+                raise ValueError(f"{source.name} lists no document templates")
+            for doc in re.findall(r"`([\w-]+\.md)`", line):
+                if doc != "openspec-config.md":  # Opt-in during tailored adoption only.
+                    files[DOCS / "templates" / doc] = (TEMPLATES / "docs" / doc).read_text(encoding="utf-8")
     return files
 
 
@@ -118,7 +120,7 @@ def install(files, preview):
             print(f"Would create {path}")
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("x", encoding="utf-8") as file:
+        with path.open("x", encoding="utf-8", newline="\n") as file:
             file.write(text)
         print(f"Created {path}")
 
@@ -140,6 +142,8 @@ def main():
     else:
         destination = DESTINATIONS[args.agent]
     unknown = set(args.skills) - SOURCES.keys()
+    for name in sorted(unknown & MOVED.keys()):
+        parser.error(f"{name} is now part of {MOVED[name]}. Install {MOVED[name]} and ask it for that step.")
     if unknown:
         parser.error("Unknown skills: " + ", ".join(sorted(unknown)))
     if not Path(".git").exists() and not args.force:

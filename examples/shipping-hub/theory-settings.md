@@ -3,7 +3,7 @@
 
 <!-- Example: the settings file of the shipping hub example (see README.md). Fictional people and dates; illustrative tooling. -->
 
-The daily skills (`proof-*` and `sketch-*`) read this file, and so do `theory-assist`, `theory-init` and `theory-resume` when it exists. It is agent configuration: change it by PR and review it like code.
+The change skill and its steps (`proof-*` and `sketch-*`) read this file, and so do `theory-assist`, `theory-init` and `theory-resume` when it exists. It is agent configuration: change it by PR and review it like code.
 
 Source: this is the central file in `hub-docs`. Each repository whose skills run carries a synced copy in `docs/working-theory/theory-settings.md` ([README › Where knowledge lives](README.md#where-knowledge-lives)).
 
