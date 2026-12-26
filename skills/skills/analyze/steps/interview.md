@@ -6,7 +6,7 @@ Use the stakeholder role supplied in the request, if any.
 
 ## Before you start
 
-1. Read `../../reference/conventions.md`.
+1. Read `./reference/conventions.md`.
 2. Find and read the status file, plus whichever of these exist in the analysis folder:
    - `01-project-scan.md`, especially "Questions for the interview";
    - the walkthroughs' open questions;

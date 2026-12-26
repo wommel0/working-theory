@@ -1,14 +1,10 @@
 # Architecture map: the entry point for the Context Window
 
-<!-- Working Theory skill template 0.1.0 · based on Proof v0.1.0, 02-context-window.md › Getting oriented in a large solution, Keeping the architecture picture useful. Adjust the parts marked [adjust]. This file is agent configuration: changes are reviewed like code. -->
-
 Use the requested mode: create, update or record a gap.
 
-**Settings:** read `docs/working-theory/theory-settings.md` **[adjust]**, section Context Window (map location, related repositories, deployment and configuration, API specs).
+**Settings:** Context Window (map location, related repositories, deployment and configuration, API specs).
 
-**Before accessing project material**, apply the [access rules](../SKILL.md#access).
-
-**Document templates:** in `docs/working-theory/templates/` **[adjust]** (settings › Document templates): `component-map.md`, `adr.md`. Use only what helps. Reuse existing fields and fall back to the prompts below.
+**Document templates:** `component-map.md`, `adr.md`.
 
 An AI reviewer can be trusted only as far as the context it had. This map makes context **discoverable, not forced**:
 - it's a short page with pointers that an agent follows when a change needs them;

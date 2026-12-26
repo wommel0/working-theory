@@ -49,6 +49,20 @@ For example, “Can an older client still complete checkout during rollout?” d
 
 Capture the reviewer's own conclusion and remaining concerns in the review thread or Decision. An agent may assemble the material but cannot supply that judgment.
 
+**Say who looked.** Name each review as a person's, the owner's, AI only or none. A green review mark hides the difference, and many agent-written changes are reviewed only by other agents.
+
+### Explain it back
+
+**Could the owner explain this change without the agent?** Reading a good summary feels like understanding. Try it before accepting a consequential change, above all when an agent wrote it or [one person does everything](05-profiles.md#when-one-person-does-everything).
+
+1. Say in your own words what changes and why it works.
+2. Pick one changed input or failure and predict what happens.
+3. Compare with the code or a test.
+
+For example: “If the provider answers after 70 seconds, the worker has already sent the booking again.” If the prediction is wrong, look there next. If nobody can make one, simplify the code or bring in someone who can. An agent can ask the question and check the answer, best before it explains anything.
+
+This is a recommended practice. Skip it for small changes. Don't score people or record how they did.
+
 ## QED
 
 A person accepts the result and its remaining risk, for a specific version.

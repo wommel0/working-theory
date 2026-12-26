@@ -1,22 +1,18 @@
 # AI review round
 
-<!-- Working Theory skill template 0.1.2 · based on Proof v0.1.0: 01-flow.md › Review loop, 02-context-window.md; findings in the Conventional Comments format (conventionalcomments.org). Adjust the parts marked [adjust]. This file is agent configuration: changes are reviewed like code. -->
-
 Honor a PR/MR or revision range identified in the request. Otherwise use the local change, including staged, unstaged and untracked work.
 
-**Settings:** read `docs/working-theory/theory-settings.md` **[adjust]**, sections The Working (record format), AI review, Building (fix attempts), Context Window, Profile, and Data sent to AI tools.
+**Settings:** The Working (record format), AI review, Building (fix attempts), Context Window, Profile.
 
 A settings change under review cannot grant its own clearance. Verify any wider permission against independently approved policy.
 
-**Before accessing project material**, apply the [access rules](../SKILL.md#access).
-
-**Document templates:** in `docs/working-theory/templates/` **[adjust]** (settings › Document templates): `review-round.md`, `scope-check.md`. Use only what helps. Reuse existing fields and fall back to the prompts below.
+**Document templates:** `review-round.md`, `scope-check.md`.
 
 Switching to review changes the question from "does it work?" to "is it right, complete, and only what was intended?". The reviewer can be trusted only as far as the context it had, and its approval informs the decision; it doesn't make it.
 
 ## 1. Prepare
 
-- **Inputs:** the Working (Intent, Scope and Evidence) and the revision range. For OpenSpec, use the exact linked change at the candidate revision, active or dated archive, and read its proposal, deltas and `working.md`. Include design where present.
+- **Inputs:** the Working (Intent, Scope and Evidence) and the revision range.
 - **Earlier rounds.** Resolve the requested endpoints with `proof-scope-check`. Exclude local edits for a PR/MR or committed range. Compare with the last review in Evidence. If ancestry, prior coverage or included local edits are uncertain, review the whole requested change. **[adjust]** Defaults:
   - the reviewed head, target base and included local work are unchanged: say so, and run a round only for a stated reason, such as another model family, a focused follow-up, or a question left open;
   - only new commits since the last round, with no local edits in either review: review `<last reviewed SHA>..<resolved candidate SHA>` and cite the earlier round;
@@ -29,16 +25,15 @@ Switching to review changes the question from "does it work?" to "is it right, c
   - List the context sources from settings › Context Window that this reach calls for.
   - Local changes require repository context. Cross-component changes require solution context. With diff or repository context alone, treat interface, shared-data and configuration changes as cross-component until verified otherwise. For a human-reviewed change, assign each missing compatibility check to a person with access and record it under **Required context checks** as pending. For an unattended source or dependency merge, an unresolved material gap takes the change out of that path.
   - Context is discoverable, not pushed: point the reviewer to the sources, and don't paste them in.
-  - For OpenSpec, read the living specs for affected capabilities at the actual base revision. Compare them with the change's deltas and the candidate's living specs after sync or archive. Include the archived record and the before-and-after paths in the reviewer brief. Mark a missing record or base contract as a gap when it matters to the review.
 
 ## 2. Run the reviewer in a fresh context
 
-**[adjust]** Choose a reviewer suited to the question and cleared context. A stronger model can help. Invoking this skill counts as the request for a review: use a subagent when settings › AI review › How the reviewer runs allows a fresh session and the material is cleared for it. Other options include
+**[adjust]** Choose a reviewer suited to the question and cleared context. A stronger model can help. Invoking this skill counts as the request for a review: use a subagent unless settings restrict it. Other options include
 - a new session;
 - a CI review action;
 - a model from another family, through its CLI.
 
-Before handing off through any of these routes, verify a **decided** data clearance for the receiving tool and material. Where a source lacks clearance, share only a cleared excerpt or assign the check to a person with access. Material restricted to a particular tool or channel, including its metadata such as titles and file names, goes only there (settings › AI review › Confidential findings). Ask that channel's owner to run the check, and keep it pending.
+A subagent or new session of the same tool is covered by the request. For any other tool or model provider, verify a **decided** clearance for it and the material first. Where a source lacks clearance, share only a cleared excerpt or assign the check to a person with access. Material restricted to a particular tool or channel, including its metadata such as titles and file names, goes only there (settings › AI review › Confidential findings). Ask that channel's owner to run the check, and keep it pending.
 
 If no authorized fresh context is available, provide a brief for a cleared reviewer and mark the review pending. Never report a review that did not run.
 
@@ -76,7 +71,7 @@ Prioritize credible concerns about intent, regressions, unintended effects, weak
 
 ## 4. Record the result
 
-Start with the verdict and the material finding that explains it. Link the assessment from Evidence with `proof-working review`. Keep the reviewer brief out of the result. A review thread can hold the whole assessment. Include revision, scope check, context used and missing, material findings, resolution or pending owner. For required reviewers record each assigned question and a pass, fail or pending verdict. Confirm affected verdicts on the revised candidate. Advisory AI feedback cannot approve anything.
+Start with the verdict and the material finding that explains it. Label it **AI review**, so nobody mistakes it for a person's. Link the assessment from Evidence with `proof-working review`. Keep the reviewer brief out of the result. A review thread can hold the whole assessment. Include revision, scope check, context used and missing, material findings, resolution or pending owner. For required reviewers record each assigned question and a pass, fail or pending verdict. Confirm affected verdicts on the revised candidate. Advisory AI feedback cannot approve anything.
 
 ## 5. Another round, or done?
 

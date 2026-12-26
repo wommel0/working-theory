@@ -1,6 +1,6 @@
 # Proof: from request to accepted change
 
-**Proof v0.1.0 · 14 Dec 2026**
+**Proof v0.2.0 · 26 Dec 2026**
 
 Use Proof to take a request through verification and acceptance. If you are still deciding what to build, start with [Sketch](../sketch/README.md). The [shared principles](../shared.md) explain who decides what.
 
@@ -18,7 +18,7 @@ Use the fifth question while work is still open, including a rollout in progress
 
 ## Principles
 
-A person owns the result and remaining risk, directly or through an explicitly accepted policy for a bounded class. AI can build, critique, explain and gather evidence. Its confidence carries no authority. The team must be able to check the work, continue it and understand what it will affect.
+A person owns the result and remaining risk, directly or through an explicitly accepted policy for a bounded class. AI can build, critique, explain and gather evidence. Its confidence carries no authority. The team must be able to check the work, continue it and understand what it will affect. [Someone can explain it](01-flow.md#explain-it-back) in their own words, not only repeat what an agent wrote.
 
 ## The flow at a glance
 

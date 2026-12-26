@@ -4,3 +4,4 @@ __pycache__/
 /GNUmakefile
 /.mdserve.pid
 /.mdserve.log
+skills/evals/results/

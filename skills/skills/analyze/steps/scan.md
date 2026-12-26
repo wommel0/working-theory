@@ -6,16 +6,16 @@ Resource paths are relative to the skill's `SKILL.md`, one folder up.
 
 ## Before you start
 
-1. Read `../../reference/conventions.md` and `../../reference/evidence-sources.md`.
+1. Read `./reference/conventions.md` and `./reference/evidence-sources.md`.
 2. Find and read the status file.
    - If consent is `describe`, there is nothing to scan. Say so, and recommend `interview` instead.
    - With `files`, skip the parts below that are marked (history).
 3. From the concept, read only these parts:
-   - `../../theory/proof/02-context-window.md` › "What information a reviewer needs" and, for multiple components, "Getting oriented in a large solution";
-   - `../../theory/proof/03-testing.md` › "When tests are implemented and run", and `../../theory/proof/08-ai-test-runs.md` › "Safeguard categories";
-   - `../../theory/proof/07-change-categories.md` › "Overview" and "Data sent to AI tools";
-   - `../../theory/proof/05-profiles.md`, the opening list of factors and › "Risk per change";
-   - `../../theory/proof/README.md` › "Where enforcement lives".
+   - `./theory/proof/02-context-window.md` › "What information a reviewer needs" and, for multiple components, "Getting oriented in a large solution";
+   - `./theory/proof/03-testing.md` › "When tests are implemented and run", and `./theory/proof/08-ai-test-runs.md` › "Safeguard categories";
+   - `./theory/proof/07-change-categories.md` › "Overview" and "Data sent to AI tools";
+   - `./theory/proof/05-profiles.md`, the opening list of factors and › "Risk per change";
+   - `./theory/proof/README.md` › "Where enforcement lives".
 
 When consent covers files, use the project guide (`docs/working-theory/project.md` or the linked equivalent) as a starting point. Verify its sources within scope. Reference current inventory sections once in the scan, recording only additional findings, discrepancies and gaps for those sections. Do not copy the guide or change it.
 

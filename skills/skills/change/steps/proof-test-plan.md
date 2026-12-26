@@ -1,14 +1,10 @@
 # Test intent and test plan
 
-<!-- Working Theory skill template 0.1.0 · based on Proof v0.1.0: 03-testing.md › Test intent grows with the change, Three ways to execute checks. Adjust the parts marked [adjust]. This file is agent configuration: changes are reviewed like code. -->
-
 Use `intent` to update test intent or `plan` to draft a test plan when requested. Otherwise choose based on where the change stands.
 
-**Settings:** read `docs/working-theory/theory-settings.md` **[adjust]**, sections The Working (record format) and Testing (test timing, suites, who reviews the plan, test autonomy levels).
+**Settings:** The Working (record format) and Testing (test timing, suites, who reviews the plan, test autonomy levels).
 
-**Before accessing project material**, apply the [access rules](../SKILL.md#access).
-
-**Document templates:** in `docs/working-theory/templates/` **[adjust]** (settings › Document templates): `test-plan.md`, `ai-check-script.md`. Use only what helps. Reuse existing fields and fall back to the prompts below.
+**Document templates:** `test-plan.md`, `ai-check-script.md`.
 
 Use the last decided test level for this environment when planning AI execution. A proposed increase is pending. Without a decision permitting execution, assign runs to people or CI.
 
@@ -21,7 +17,6 @@ This covers end-to-end, integration, and acceptance testing: whether the solutio
   - For a behavior-preserving change, the intent is "nothing changes".
 - **When behavior changes**, update what needs to be demonstrated using the actual change and agreed intent.
 - Write it with `proof-working test`. The test intent is kept current, not appended.
-- **With the format `openspec`,** the scenarios in the delta specs are the behavior part of the test intent. Keep them current through the delta specs. Evidence names them, and adds only what they don't cover, such as regression checks of affected components.
 
 ## Test plan when needed
 

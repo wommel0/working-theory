@@ -6,6 +6,14 @@ Two people on the same team can work quite differently. One wants a plan, explan
 
 Sometimes the order matters. Checking where data may go after sending it is too late. Coordinating a breaking change after a consumer has deployed can be too late too. Keep the sequence where it prevents harm or fulfils a binding obligation.
 
+## Why it is called a working theory
+
+In 1985 Peter Naur described [programming as theory building](https://pages.cs.wisc.edu/~remzi/Naur.pdf). What matters most about a program is the understanding its people share. They can explain why it is the way it is, and judge how it can change. Code and documents carry only part of that.
+
+Agents make the gap easier to miss, because code can now arrive faster than understanding. Margaret-Anne Storey calls the two losses [cognitive debt and intent debt](https://arxiv.org/abs/2603.22106): a team no longer shares an understanding of its system, or the reasons were never written down. Tests can pass in both cases.
+
+This guide works on both. The [Working](proof/04-working.md) keeps intent and decisions. [Explaining it back](proof/01-flow.md#explain-it-back) shows whether someone still understands the result. A generated summary can help with either, but it can't do the understanding.
+
 ## What carries authority
 
 | Kind | How to recognize it | Example |

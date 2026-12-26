@@ -1,25 +1,40 @@
 ---
 name: analyze
-description: Find out which Working Theory practices would help a project or team, starting from how a recent change really went. Covers scans, walkthroughs, interviews, reviewer context, baselines, a proposal, and setting up project settings and skill copies. Use to improve how a team works, resume such an analysis, interpret delivery figures or tailor the setup. For a single change use the Working Theory change skill.
+description: Use to improve how a project or team works rather than one change, for example "our handovers keep failing", "reviews take too long", "what should we do differently?" or "are these delivery figures a fair baseline?". Starts from how a recent change really went and ends in a small trial. Also use to set up or change Working Theory in a project, such as its settings, solo work, or turning the skills off there.
 ---
 
 # Analyze how a project works
 
 Start from something that went wrong or took too long, look at just enough evidence, and end with a small trial the team can decide on. Nothing in the project changes except the analysis folder, until the team confirms an `adopt`.
 
-Names such as `walkthrough` mean the file `steps/walkthrough.md` beside this one. Read a step only when you reach it. Paths in the steps, such as `../../reference/conventions.md` or `./templates/scan.md`, are relative to this `SKILL.md`.
+Names such as `walkthrough` mean the file `steps/walkthrough.md` beside this one. Read a step only when you reach it. Paths in the steps, such as `./reference/conventions.md` or `./templates/scan.md`, are relative to this `SKILL.md`.
 
 ## 1. Find the entry
 
 | Request | Go to |
 |---|---|
 | A question about figures supplied in chat | `baseline` › Advice in chat. No setup, no status file, no file access. |
-| Install the skill, settings or documents, without an analysis | `adopt`. Offer an analysis once, don't require it. |
+| Turn the skills off or on in this project | [Below](#turn-the-skills-off-or-on). Nothing else to read. |
+| Set up or change settings, or adjust the steps | `adopt`. No analysis needed. |
+| “Do we still need this rule?” | Ask who uses the result and which failure it prevents. Suggest a smaller trial that can be undone, who can approve it and when to look again. Safeguards stay until an authorized change takes effect. |
 | A new analysis, or “what should we improve?” | `start` |
 | Resume, or “where were we?” | `start` › 2 |
 | One named step, such as `scan` or `interview QA lead` | That step, after the access check below |
 
-**Access comes first.** Before reading project material or saved results, follow `../../reference/conventions.md` › "The analysis folder" and "Safety and data". Every step applies the consent recorded in the status file together with current project policy. If a step needs an analysis and there is none, run `start` first. Asking for a step is not consent to read more.
+**Access comes first.** Before reading project material or saved results, follow `./reference/conventions.md` › "The analysis folder" and "Safety and data". Every step applies the consent recorded in the status file together with current project policy. If a step needs an analysis and there is none, run `start` first. Asking for a step is not consent to read more.
+
+### Turn the skills off or on
+
+The request is the permission. In `docs/working-theory/theory-settings.md`, set the line to `**Skills:** off` or `**Skills:** on` and leave the rest alone. If the file doesn't exist, create it with exactly this:
+
+```markdown
+<!-- theory-settings: v1 -->
+# Working Theory settings
+
+**Skills:** off
+```
+
+The skills then step aside in this project, for every agent, unless someone names one. Mention that Claude Code can also stop loading the plugin here with `claude plugin disable theory@working-theory --scope project`, or `--scope local` for one person.
 
 ## 2. Choose the next step
 

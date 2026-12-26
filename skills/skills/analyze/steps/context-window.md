@@ -6,13 +6,13 @@ Compare the evidence a reviewer can reach with the dependencies a typical change
 
 ## Before you start
 
-1. Read `../../reference/conventions.md`.
+1. Read `./reference/conventions.md`.
 2. Find and read the status file, and whichever of these exist:
    - the project guide when consent covers files (default `docs/working-theory/project.md`), following links to check actual reach;
    - `01-project-scan.md`, especially sections A, C, E and G;
    - the walkthroughs, especially their classification sections;
    - `03-project-context.md`.
-3. Read `../../theory/proof/02-context-window.md` and the “Settings” section of `../../theory/proof/05-profiles.md`.
+3. Read `./theory/proof/02-context-window.md` and the “Settings” section of `./theory/proof/05-profiles.md`.
 
 If there is no scan or walkthrough, use available project sources and flag limits on judging actual changes. Label descriptions from people **reported**.
 

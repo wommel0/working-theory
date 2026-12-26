@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """Copy theory/ into the skills plugin so the skills are self-contained.
 
-The skills in skills/ run inside other projects' repositories, where this
-repository isn't available. They read the concept from skills/theory/, a
+The skills run inside other projects' repositories, where this repository isn't
+available. The analyze skill reads the concept from its own theory/ folder, a
 generated copy of theory/. Links between concept files keep working; links
 and images that leave theory/ are reduced to their text, code is left alone.
 The bundler stops if a concept README lacks its version line, or if a relative
-link in the bundle would still lead outside skills/theory/.
+link in the bundle would still lead outside it.
 
-The concept's record templates are also copied into the skill templates
-that use them (TEMPLATE_COPIES), so those stay in step with the concept too.
+The concept's record templates are also copied into the change skill's
+templates (TEMPLATE_COPIES), so those stay in step with the concept too.
 Their header names the source and concept version but not the bundle hash, so
 an unrelated theory/ edit doesn't make installed copies look locally changed.
 
 Usage:
-    python3 -I tools/bundle_theory.py           # regenerate skills/theory/ and the template copies
+    python3 -I tools/bundle_theory.py           # regenerate the bundle and the template copies
     python3 -I tools/bundle_theory.py --check   # exit 1 if any generated file is out of date
 """
 
@@ -33,12 +33,13 @@ from mdlinks import inside, is_relative, line_of, links, reduce_links, resolve  
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "theory"
 PLUGIN = ROOT / "skills"
-DEST = PLUGIN / "theory"
+DEST = PLUGIN / "skills" / "analyze" / "theory"
+COPIES = "skills/change/templates"
 
 # concept file (relative to theory/) -> (copy relative to the plugin root, skills that use it)
 TEMPLATE_COPIES = {
-    "proof/templates/working.md": ("templates/docs/working.md", "proof-working, proof-kickoff"),
-    "sketch/templates/sketchbook.md": ("templates/docs/sketchbook.md", "sketch-frame, sketch-handover"),
+    "proof/templates/working.md": (f"{COPIES}/working.md", "proof-working, proof-kickoff"),
+    "sketch/templates/sketchbook.md": (f"{COPIES}/sketchbook.md", "sketch-frame, sketch-handover"),
 }
 TEMPLATE_NOTE = (
     "<!-- Working Theory document template · for {used_by} · from Working Theory ({source}, {version})."
@@ -73,7 +74,7 @@ def escaping_links(dest):
         text = path.read_text(encoding="utf-8")
         for start, _, _, _, target in links(text):
             if target and is_relative(target) and not inside(resolve(path, target), dest):
-                yield f"link leaves skills/theory: {path.relative_to(dest)}:{line_of(text, start)} {target}"
+                yield f"link leaves the bundle: {path.relative_to(dest)}:{line_of(text, start)} {target}"
 
 
 def content_hash(files):
@@ -171,7 +172,7 @@ def snapshot(root):
 def differences(fresh, current):
     a, b = snapshot(fresh), snapshot(current)
     diffs = [f"only in fresh bundle: {n}" for n in sorted(a.keys() - b.keys())]
-    diffs += [f"only in skills/theory: {n}" for n in sorted(b.keys() - a.keys())]
+    diffs += [f"only in the current bundle: {n}" for n in sorted(b.keys() - a.keys())]
     for name in sorted(a.keys() & b.keys()):
         if a[name][0] != b[name][0]:
             diffs.append(f"is a {b[name][0]}, expected a {a[name][0]}: {name}")
@@ -182,7 +183,7 @@ def differences(fresh, current):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--check", action="store_true", help="exit 1 if skills/theory/ is out of date")
+    parser.add_argument("--check", action="store_true", help="exit 1 if a generated file is out of date")
     args = parser.parse_args()
 
     if not SRC.is_dir():
@@ -192,7 +193,7 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             fresh = Path(tmp) / "theory"
             generate(fresh)
-            diffs = differences(fresh, DEST) if DEST.is_dir() and not DEST.is_symlink() else ["skills/theory/ is missing"]
+            diffs = differences(fresh, DEST) if DEST.is_dir() and not DEST.is_symlink() else ["the bundle is missing"]
             template_copies(Path(tmp))
             for target, _ in TEMPLATE_COPIES.values():
                 current = PLUGIN / target
@@ -203,13 +204,13 @@ def main():
             for line in diffs:
                 print(f"  {line}")
             sys.exit(1)
-        print("skills/theory/ and the template copies are up to date.")
+        print("The concept bundle and the template copies are up to date.")
         return
 
     files = generate(DEST)
     template_copies(PLUGIN)
     print(f"Bundled {len(files)} concept files into {DEST.relative_to(ROOT)}/ (hash {content_hash(files)}),"
-          f" and {len(TEMPLATE_COPIES)} record templates into skills/templates/docs/.")
+          f" and {len(TEMPLATE_COPIES)} record templates into skills/{COPIES}/.")
 
 
 if __name__ == "__main__":

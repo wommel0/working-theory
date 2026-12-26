@@ -4,7 +4,7 @@ Resource paths are relative to the skill's `SKILL.md`, one folder up.
 
 ## Start from a change
 
-Read `../../reference/conventions.md` and check the status file and access. Use one recent walkthrough and the cleared outputs that can change the proposal. If none exists, ask for a recent example or use a cleared one the user supplied. If the user wants advice before there is an example, state what remains provisional. Use `../../theory/BUNDLE.md` to find the relevant guidance.
+Read `./reference/conventions.md` and check the status file and access. Use one recent walkthrough and the cleared outputs that can change the proposal. If none exists, ask for a recent example or use a cleared one the user supplied. If the user wants advice before there is an example, state what remains provisional. Use `./theory/BUNDLE.md` to find the relevant guidance.
 
 ## Propose the trial
 
@@ -16,12 +16,12 @@ List the obligations and local controls that affect those steps. Preserve their 
 
 Use these references for topics the requested analysis actually covers:
 
-- `../../theory/proof/README.md` › "Where enforcement lives" and "Roles". Identify what enforces each applicable rule and who can accept or release the change.
-- `../../theory/proof/05-profiles.md` › "Decisions per project", "Automating steps", "Merging without a person" and "Production authorization". Use the factors to suggest profiles where helpful. Define merge classes and production authority separately. Flag automation that lacks enforceable limits or sufficient evidence.
-- `../../theory/proof/02-context-window.md` and `../../theory/proof/08-ai-test-runs.md`. Use the reach and test permissions the project actually has. Start with T0 or T1 unless higher safeguards are in place.
-- `../../theory/proof/07-change-categories.md` › "Expedited paths" and "Data sent to AI tools". Name any applicable exception and the owner of the deferred work or access decision.
-- `../../theory/sketch/README.md` › "Open questions". For a proposed exploration practice, establish who decides and which users may participate.
-- `../../theory/proof/06-measuring.md` › "How to use them". Reuse baseline definitions where available. Record what you can compare after the trial.
+- `./theory/proof/README.md` › "Where enforcement lives" and "Roles". Identify what enforces each applicable rule and who can accept or release the change.
+- `./theory/proof/05-profiles.md` › "Decisions per project", "Automating steps", "Merging without a person" and "Production authorization". Use the factors to suggest profiles where helpful. Define merge classes and production authority separately. Flag automation that lacks enforceable limits or sufficient evidence.
+- `./theory/proof/02-context-window.md` and `./theory/proof/08-ai-test-runs.md`. Use the reach and test permissions the project actually has. Start with T0 or T1 unless higher safeguards are in place.
+- `./theory/proof/07-change-categories.md` › "Expedited paths" and "Data sent to AI tools". Name any applicable exception and the owner of the deferred work or access decision.
+- `./theory/sketch/README.md` › "Open questions". For a proposed exploration practice, establish who decides and which users may participate.
+- `./theory/proof/06-measuring.md` › "How to use them". Reuse baseline definitions where available. Record what you can compare after the trial.
 
 If the team uses OpenSpec or intends to keep living contracts, consider its change folder as the record. A change of record format or pinned tool version needs a decision. For an explicit comprehensive analysis, use the bundle's project decision prompts to identify further topics.
 

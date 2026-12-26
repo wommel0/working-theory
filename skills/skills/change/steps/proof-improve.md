@@ -1,14 +1,10 @@
 # AI improvement round
 
-<!-- Working Theory skill template 0.1.1 · based on Sketch v0.1.0 › The AI improvement round, and Proof v0.1.0: 01-flow.md › Build loop. Adjust the parts marked [adjust]. This file is agent configuration: changes are reviewed like code. -->
-
 Use the review focus supplied in the request, if any.
 
-**Settings:** read `docs/working-theory/theory-settings.md` **[adjust]**, sections The Working (record format), Building, AI review, and Data sent to AI tools. For Sketch, consult Roles for the exploration decision owner.
+**Settings:** The Working (record format), Building, AI review. For Sketch, consult Roles for the exploration decision owner.
 
-**Before accessing project material**, apply the [access rules](../SKILL.md#access).
-
-**Document templates:** in `docs/working-theory/templates/` **[adjust]** (settings › Document templates): `improvement-round.md`. Use only what helps. Reuse existing fields and fall back to the prompts below.
+**Document templates:** `improvement-round.md`.
 
 Use a fresh context for independent proposals. The person responsible for the iteration decides what to take.
 
@@ -21,7 +17,7 @@ Use a fresh context for independent proposals. The person responsible for the it
 
 ## 2. Get proposals from a fresh context
 
-Check settings › Data sent to AI tools for decided clearance for the receiving model and material before sharing code, records, or context sources. Where clearance is missing, ask for a cleared brief. Invoking this skill counts as the request: launch a subagent when settings › AI review › How the reviewer runs allows a fresh session and the material is cleared for it. Choose the model per settings › AI review › Reviewer **[adjust]** and use the **Brief** from `improvement-round.md`. Otherwise, or if unavailable, give the developer the cleared brief for a new session.
+Invoking this step counts as the request: launch a subagent unless settings restrict it. Another tool or model provider needs a decided clearance. Where it is missing, prepare a cleared brief. Choose the model per settings › AI review › Reviewer **[adjust]** and use the **Brief** from `improvement-round.md`. Otherwise, or if unavailable, give the developer the cleared brief for a new session.
 
 If the template is missing, brief it in short:
 - propose at most five ranked improvements against the frame;

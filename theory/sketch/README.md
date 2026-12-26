@@ -1,6 +1,6 @@
 # Sketch: iterate to find out what to build
 
-**Sketch v0.1.0 · 14 Dec 2026**
+**Sketch v0.2.0 · 26 Dec 2026**
 
 Use Sketch when the team still needs to decide what to build. Pick a question and say what evidence would change your mind. A conversation, a rough prototype or two alternatives tried with users may be enough. Stopping is a valid result.
 
@@ -33,7 +33,7 @@ flowchart TD
 
 ### Frame the question
 
-- The idea owner, often the developer, states the idea and, with the AI, writes the **question** for this round: what we want to learn, which feedback source can answer it, and which answer would make us stop or change direction.
+- The idea owner, often the developer, states the idea and, with the AI, writes the **question** for this round: what we want to learn, which feedback source can answer it, and which answer would make us stop or change direction. Say the question and the stopping answer before building, and repeat them to whoever tries the result.
 - Keep it high level. Scope, architecture, and test plans come later, in Proof, once the direction holds.
 - Name who should look early: users or customers, and colleagues from operations, security, support, or sales.
 

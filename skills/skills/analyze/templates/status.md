@@ -28,7 +28,7 @@ This analysis identifies practices that could help the project. The team decides
 | Context Window | `04-context-window.md` | not started | | |
 | Baseline | `05-baseline.md` | not started | | |
 | Proposal and decisions | `06-adaptation-proposal.md`, `decisions.md` | not started | | |
-| Adopt skill templates | `theory-settings.md`, installed skills | not started | | |
+| Set up settings | `theory-settings.md` | not started | | |
 
 Status values: not started · in progress · done · skipped (with the reason).
 

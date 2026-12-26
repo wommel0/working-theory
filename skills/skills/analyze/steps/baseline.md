@@ -6,7 +6,7 @@ Help the team answer one question about a practice it might change. Leave enough
 
 For a summary supplied in chat or a question about comparisons, use only the cleared information provided. Skip setup, status discovery, tool calls and file updates.
 
-If asked to read a saved baseline, first apply “Finding the status file” in `../../reference/conventions.md`. Verify saved-output access for this recipient and current policy before reading the baseline. If access cannot be established, ask for a cleared summary. Keep advice read-only.
+If asked to read a saved baseline, first apply “Finding the status file” in `./reference/conventions.md`. Verify saved-output access for this recipient and current policy before reading the baseline. If access cannot be established, ask for a cleared summary. Keep advice read-only.
 
 In either case apply the counting and event definitions below. Treat supplied figures as reported. Explain coverage, gaps and how to repeat the comparison. Leave unverified calculations pending. Stop here.
 
@@ -16,7 +16,7 @@ For a request to collect evidence or save a baseline, follow the analysis steps 
 
 Resource paths are relative to the skill's `SKILL.md`, one folder up.
 
-Read `../../reference/conventions.md` and `../../reference/evidence-sources.md`. Find the analysis status file and check consent for each repository before accessing project material. Read `../../theory/proof/06-measuring.md` and any available walkthroughs and interview notes.
+Read `./reference/conventions.md` and `./reference/evidence-sources.md`. Find the analysis status file and check consent for each repository before accessing project material. Read `./theory/proof/06-measuring.md` and any available walkthroughs and interview notes.
 
 Start with a difficulty someone actually encountered. For example, would assigning a reviewer at kickoff shorten the wait for feedback? Choose the smallest set of measures that would affect that decision. Include a way to notice costs shifting to someone else, such as reviewer time or rework. Keep reported impressions separate from measured results.
 

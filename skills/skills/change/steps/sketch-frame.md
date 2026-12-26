@@ -1,14 +1,10 @@
 # Sketch: frame the question, decide after each round
 
-<!-- Working Theory skill template 0.2.0 · based on Sketch v0.1.0: The loop, Where the sketch lives, Safeguards, Roles. Adjust the parts marked [adjust]. This file is agent configuration: changes are reviewed like code. -->
-
 Use the idea or Sketchbook identified in the request.
 
-**Settings:** read `docs/working-theory/theory-settings.md` **[adjust]**, sections The Working (Sketchbooks location), Roles, Sketch, Data sent to AI tools.
+**Settings:** The Working (Sketchbooks location), Roles, Sketch.
 
-**Before accessing project material**, apply the [access rules](../SKILL.md#access).
-
-**Document templates:** in `docs/working-theory/templates/` **[adjust]** (settings › Document templates): `sketchbook.md`, `feedback-session.md`. Use only what helps. Reuse existing fields and fall back to the prompts below.
+**Document templates:** `sketchbook.md`, `feedback-session.md`.
 
 Build early, iterate in small steps, decide after each step. Plan the question, not the solution. Stopping is a result too.
 

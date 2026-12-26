@@ -1,14 +1,10 @@
 # Hand over an exploration to Proof
 
-<!-- Working Theory skill template 0.2.0 · based on Sketch v0.1.0: Hand over to Proof. Adjust the parts marked [adjust]. This file is agent configuration: changes are reviewed like code. -->
-
 Use the Sketchbook identified in the request.
 
-**Settings:** read `docs/working-theory/theory-settings.md` **[adjust]**, sections The Working, Building (maturity) and Roles.
+**Settings:** The Working, Building (maturity) and Roles.
 
-**Before accessing project material**, apply the [access rules](../SKILL.md#access).
-
-**Document templates:** in `docs/working-theory/templates/` **[adjust]** (settings › Document templates): `sketchbook.md` (Decision and Uncertainty). Use only what helps. Reuse existing fields and fall back to the prompts below.
+**Document templates:** `sketchbook.md` (Decision and Uncertainty).
 
 What always moves on is the learning. Code moves on only where it is what you would write now, knowing the answer.
 

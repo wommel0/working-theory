@@ -37,7 +37,7 @@ With a single person on the project, nobody independent can review. Requiring it
 
 With the solo setting, the owner's own review takes the place of every independent or second-person review in this guide, including protected configuration, urgent fixes and production approval.
 
-- **The owner reads the actual change,** above all what an agent wrote, and accepts that version. An agent can't give this approval or turn the setting on.
+- **The owner reads the actual change,** above all what an agent wrote, and accepts that version. [Explaining it back](01-flow.md#explain-it-back) helps here most, because nobody else will notice a gap. An agent can't give this approval or turn the setting on.
 - **Records say "owner review",** never "independent review".
 - **A fresh AI review is optional.** It can find mistakes but isn't a second person.
 - **Other checks stay,** such as data clearance, secret detection, required tests and a way back. Production approval remains an explicit decision.

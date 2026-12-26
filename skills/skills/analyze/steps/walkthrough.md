@@ -8,17 +8,17 @@ This is the concept's own adaptation method (`proof/README.md` › "Adapt it to 
 
 ## Before you start
 
-1. Read `../../reference/conventions.md` and `../../reference/evidence-sources.md`.
+1. Read `./reference/conventions.md` and `./reference/evidence-sources.md`.
 2. Find and read the status file, and `01-project-scan.md` if it exists. The consent level decides your sources:
    - `platform`: PR/MR, reviews and CI through an authorized read-only integration or CLI;
    - `history`: commits and merges only;
    - `files` or `describe`: ask the user to paste the ticket and PR text, or to describe the change.
 3. From the concept, read:
-   - `../../theory/proof/README.md` › "Adapt it to one real change";
-   - `../../theory/proof/01-flow.md`;
-   - `../../theory/proof/04-working.md` › "What to capture";
-   - `../../theory/proof/07-change-categories.md` › "Overview";
-   - `../../theory/proof/02-context-window.md` › "Context levels".
+   - `./theory/proof/README.md` › "Adapt it to one real change";
+   - `./theory/proof/01-flow.md`;
+   - `./theory/proof/04-working.md` › "What to capture";
+   - `./theory/proof/07-change-categories.md` › "Overview";
+   - `./theory/proof/02-context-window.md` › "Context levels".
 
 ## 1. Choose the change
 

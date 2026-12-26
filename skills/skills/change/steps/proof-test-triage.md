@@ -1,20 +1,16 @@
 # Test triage: diagnose and propose
 
-<!-- Working Theory skill template 0.1.2 · based on Proof v0.1.0: 03-testing.md › Guiding rules (diagnose and propose), 08-ai-test-runs.md › Test autonomy levels. Adjust the parts marked [adjust]. This file is agent configuration: changes are reviewed like code. -->
-
 Use the test run or output identified in the request.
 
-**Settings:** read `docs/working-theory/theory-settings.md` **[adjust]**, sections Testing, Building (fix attempts), and Data sent to AI tools. Follow the level for this suite and environment. At T0, leave triage to the person or CI. For cleared CI results the template default is T1 (triage and propose).
+**Settings:** Testing, Building (fix attempts). Follow the level for this suite and environment. At T0, leave triage to the person or CI. For cleared CI results the template default is T1 (triage and propose).
 
-**Before accessing project material**, apply the [access rules](../SKILL.md#access).
-
-**Document templates:** in `docs/working-theory/templates/` **[adjust]** (settings › Document templates): `test-triage.md`. Use only what helps. Reuse existing fields and fall back to the prompts below.
+**Document templates:** `test-triage.md`.
 
 Separating proposing from applying removes the built-in pull toward making tests pass.
 
 ## 1. Get the results
 
-Before opening a run, file, or log, check that a decided clearance covers this source, environment, and receiving AI tool. If the scope is unclear, ask for a cleared failure summary or redacted excerpt. Use the smallest relevant portion. The following whole-job commands apply only when the full output is cleared and needed. **[adjust]** for your CI:
+Output of local test runs is covered by the request. Before opening a remote run or log, follow the [access rules](../SKILL.md#access). Use the smallest relevant portion. **[adjust]** for your CI:
 - `gh run view <id> --log-failed`;
 - `glab ci trace <job>`;
 - a local JUnit XML or test output file;

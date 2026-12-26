@@ -8,8 +8,8 @@
     {
       "name": "theory",
       "source": "./skills",
-      "description": "Guide a change from request to result with a fitting route and suggested next steps. Analyze how a team works, map an existing project, trace a question or resume a change.",
-      "version": "0.1.0",
+      "description": "Finds the lightest route for each change, from a direct fix to a sketch first, and keeps what the next person needs to know. Also continues interrupted work, explains a project to new people and helps improve how a team works. No setup needed.",
+      "version": "0.2.0",
       "license": "MIT"
     }
   ]

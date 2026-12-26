@@ -7,10 +7,10 @@ Use the project name supplied in the request, if any.
 ## 1. Orient yourself
 
 Read these two files:
-- `../../reference/conventions.md`
-- `../../theory/BUNDLE.md`, for the bundle version and hash
+- `./reference/conventions.md`
+- `./theory/BUNDLE.md`, for the bundle version and hash
 
-Skim `../../theory/proof/README.md`, especially the sections "Principles", "Adapt it to one real change", and "Roles". That's the frame for everything that follows.
+Skim `./theory/proof/README.md`, especially the sections "Principles", "Adapt it to one real change", and "Roles". That's the frame for everything that follows.
 
 ## 2. Resume an existing analysis
 

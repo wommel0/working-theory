@@ -22,7 +22,7 @@ Decision — Dispatch acceptance pending.
 [Reachable version, local differences, blocker and next action with owner. Separate any undecided proposals.]
 
 ## Evidence
-[Checks and reviews for this version, material findings and gaps. Link results.]
+[Checks for this version, and who reviewed it: a person, the owner, AI only or nobody. Material findings and gaps. Link results.]
 
 ## Decision
 [Pending or link the decision, version, risk, authority and date. Distinguish acceptance from release. Include applicable rollout, recovery and stop instructions here.]
