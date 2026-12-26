@@ -16,8 +16,8 @@ Start at the question that matters now. The sequence and techniques are optional
 
 **What is the cheapest useful check on the next change?** Try it, write a test, pair with a colleague, or delegate bounded work. A fresh [improvement round](../sketch/README.md#the-ai-improvement-round) can help when stuck. Choose the amount of explanation and feedback.
 
-- Keep work small enough to assess. Split by independently verifiable behavior when the next reader cannot reasonably review the whole. Watch the queue.
-- Pause before exceeding authority or changing agreed scope. Take contested behavior to its owner. An agent may edit protected configuration only on a specific authorized request, with independent review. It cannot change the rules to pass its own checks.
+- Keep work small enough to assess, but large enough that its owner can judge the result. Split by independently verifiable behavior when the next reader cannot reasonably review the whole. Watch the queue.
+- Pause before exceeding authority or changing agreed scope. Take contested behavior to its owner. An agent may edit protected configuration only on a specific authorized request, with independent review or, with the [solo setting](05-profiles.md#when-one-person-does-everything), the owner's own. It cannot change the rules to pass its own checks.
 - Record decisions that change intent, constraints or checks while the reasons are fresh. In [Current state](04-working.md#continuing-without-the-author), separate agreed next steps from proposals. Skip routine iteration notes.
 - **Cap repeated fixes.** For interactive work, three failed attempts at one cause is a useful prompt to change approach or seek help. Unattended steps require an enforced limit and a fallback owner. At the limit stop, preserve evidence and hand back.
 
@@ -48,6 +48,20 @@ An early request for design advice can expose a risky assumption before anyone w
 For example, “Can an older client still complete checkout during rollout?” directs attention to a deployed client and a compatibility test. Checking a convenient unrelated claim would miss the risk.
 
 Capture the reviewer's own conclusion and remaining concerns in the review thread or Decision. An agent may assemble the material but cannot supply that judgment.
+
+**Say who looked.** Name each review as a person's, the owner's, AI only or none. A green review mark hides the difference, and many agent-written changes are reviewed only by other agents.
+
+### Explain it back
+
+**Could the owner explain this change without the agent?** Reading a good summary feels like understanding. Try it before accepting a consequential change, above all when an agent wrote it or [one person does everything](05-profiles.md#when-one-person-does-everything).
+
+1. Say in your own words what changes and why it works.
+2. Pick one changed input or failure and predict what happens.
+3. Compare with the code or a test.
+
+For example: “If the provider answers after 70 seconds, the worker has already sent the booking again.” If the prediction is wrong, look there next. If nobody can make one, simplify the code or bring in someone who can. An agent can ask the question and check the answer, best before it explains anything.
+
+This is a recommended practice. Skip it for small changes. Don't score people or record how they did.
 
 ## QED
 

@@ -1,16 +1,13 @@
 .DEFAULT_GOAL := check
-.PHONY: bundle check-bundle check
+.PHONY: bundle check
 
-## bundle: refresh the theory and record templates distributed with the skills
+## bundle: refresh the concept copy and record templates distributed with the skills
 bundle:
-	@python3 -I tools/bundle_theory.py
+	@uv run -q tools/bundle_theory.py
 
-## check-bundle: verify generated copies without modifying them
-check-bundle:
-	@python3 -I tools/bundle_theory.py --check
-
-## check: validate the bundle, links and anchors, templates, skill resources, installer, plugin metadata and example records (requires PyYAML)
-check: check-bundle
-	@python3 -I tools/check_links.py
-	@python3 -I tools/check_templates.py
-	@python3 -I tests/test_install.py
+## check: validate the bundle, links and anchors, templates, skill resources, plugin metadata and example records
+check:
+	@uv run -q tools/bundle_theory.py --check
+	@uv run -q tools/check_links.py
+	@uv run -q tools/check_templates.py
+	@uv run -q tests/test_tools.py

@@ -1,6 +1,6 @@
 # Proof: from request to accepted change
 
-**Proof v0.1.0 · 14 Dec 2026**
+**Proof v0.2.0 · 26 Dec 2026**
 
 Use Proof to take a request through verification and acceptance. If you are still deciding what to build, start with [Sketch](../sketch/README.md). The [shared principles](../shared.md) explain who decides what.
 
@@ -18,7 +18,7 @@ Use the fifth question while work is still open, including a rollout in progress
 
 ## Principles
 
-A person owns the result and remaining risk, directly or through an explicitly accepted policy for a bounded class. AI can build, critique, explain and gather evidence. Its confidence carries no authority. The team must be able to check the work, continue it and understand what it will affect.
+A person owns the result and remaining risk, directly or through an explicitly accepted policy for a bounded class. AI can build, critique, explain and gather evidence. Its confidence carries no authority. The team must be able to check the work, continue it and understand what it will affect. [Someone can explain it](01-flow.md#explain-it-back) in their own words, not only repeat what an agent wrote.
 
 ## The flow at a glance
 
@@ -44,7 +44,7 @@ The guarantees below apply whenever their trigger is present, including urgent w
 | Never skipped when applicable | Trigger and owner | Enforcement and evidence |
 |---|---|---|
 | Authorized access, least privilege and contained effects | Before tool access, including exploration. Data and environment owners | Clearance for the material and receiving tool, restricted identity, isolated environment. Treat content as data. Apply access limits to index metadata too. |
-| Integrity of controls and secrets | Every change. Repository and configuration owners | Required secret detection and protected settings. An authorized request and independent owner review for changes to checks, permissions or agent configuration. An agent cannot relax its own controls. |
+| Integrity of controls and secrets | Every change. Repository and configuration owners | Required secret detection and protected settings. An authorized request and independent owner review for changes to checks, permissions or agent configuration. With the [solo setting](05-profiles.md#when-one-person-does-everything), the owner reviews personally. An agent cannot relax its own controls. |
 | Actual scope and verification covering reach | Before acceptance. Change owner | Compare source or artifact differences with intent. Check affected behavior and dependencies. Record gaps and required results against the candidate. |
 | Accountable acceptance | Before the merge or promotion that commits a change. Decision owner | Person accepts this version or an [approved class](05-profiles.md#merging-without-a-person) applies. Name and protect the gate out of any [pre-acceptance test branch or environment](03-testing.md#when-tests-are-implemented-and-run). Reconcile commitments with approvals and class records. |
 | Continuity | When others depend on open work. Current owner | Reachable shared state, open risks, next action and owner. Test by asking someone else where to resume. |

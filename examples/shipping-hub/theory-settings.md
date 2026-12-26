@@ -1,9 +1,11 @@
 <!-- theory-settings: v1 -->
 # Working Theory settings: Shipping hub
 
+**Skills:** on
+
 <!-- Example: the settings file of the shipping hub example (see README.md). Fictional people and dates; illustrative tooling. -->
 
-The daily skills (`proof-*` and `sketch-*`) read this file, and so do `theory-assist`, `theory-init` and `theory-resume` when it exists. It is agent configuration: change it by PR and review it like code.
+The change skill and its steps (`proof-*` and `sketch-*`) read this file, and so do the init and resume skills. It is agent configuration: change it by PR and review it like code.
 
 Source: this is the central file in `hub-docs`. Each repository whose skills run carries a synced copy in `docs/working-theory/theory-settings.md` ([README › Where knowledge lives](README.md#where-knowledge-lives)).
 
@@ -13,11 +15,9 @@ The values come from the adaptation analysis (`decisions.md`). Use these labels 
 - **default:** Proof's default, still to confirm;
 - **concept floor:** a rule Proof never relaxes, in any profile or category.
 
-For permissions, only a matching **decided** row can widen access. This includes data clearance, test autonomy levels, and access to another tool or environment. A row marked proposed doesn't widen anything: keep the last decided value, or the restrictive default. With no clearance for a source and receiving tool, ask for a clearance decision or a cleared summary before retrieving or sending the material. Test execution and direct repairs require a decided level for that suite or environment. Triage and proposals on cleared results (T0, T1) follow the default unless a decided row restricts them. For other missing settings, use the skill's default and say so.
+For permissions, only a matching **decided** row can widen access. This includes data clearance, test autonomy levels, and access to another tool or environment. A row marked proposed doesn't widen anything: keep the last decided value, or the restrictive default. Beyond the skills' defaults, ask for a decision or a cleared summary before retrieving or sending material. Test execution and direct repairs require a decided level for that suite or environment. Triage and proposals on cleared results (T0, T1) follow the default unless a decided row restricts them. For other missing settings, use the skill's default and say so.
 
 Deciders: the security officer for data and confidential work; component owners for profiles and protected paths; Priya for the map, ADRs and testing; Omar for AI review and kit compatibility; the product owner for Sketch roles and urgent requirements; otherwise Lena, the service owner, who decides team-wide settings with the team. Pending proposals live in `decisions.md` and are listed under their section, outside the active values.
-
-Installed templates: all `proof-*` and `sketch-*` templates · template version 0.1.0 · 2026-12-14
 
 ## Shared expectations
 
@@ -46,7 +46,7 @@ At the monthly retrospective, ask which step could disappear or shrink. Keep a t
 
 ## Data sent to AI tools
 
-An empty value means not cleared: the skills ask for a decision or a cleared excerpt. This applies as soon as the file exists, including to the standalone skills.
+The team decided every row. An empty one would keep the default of the skills.
 
 | Material | Cleared for | Status |
 |---|---|---|

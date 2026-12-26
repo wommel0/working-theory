@@ -1,7 +1,7 @@
 {
   "name": "theory",
-  "version": "0.1.0",
-  "description": "Try Working Theory in chat, trace a question, map an existing project or resume a change from local evidence. Analyze team needs and install selected daily skills.",
+  "version": "0.2.0",
+  "description": "Finds the lightest route for each change, from a direct fix to a sketch first, and keeps what the next person needs to know. Also continues interrupted work, explains a project to new people and helps improve how a team works. No setup needed.",
   "author": {
     "name": "wommel0"
   },

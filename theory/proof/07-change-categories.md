@@ -93,7 +93,7 @@ An incident with ongoing user or business impact.
 **The shortened fix path,** where a code or configuration fix is still needed right away:
 
 - focused review of the fix and the actual scope. Use AI only when appropriate and cleared. If required but unavailable, keep the check pending unless validly deferred.
-- a second person looks at the change, even briefly, such as the on-call peer;
+- a second person looks at the change, even briefly, such as the on-call peer. With the [solo setting](05-profiles.md#when-one-person-does-everything), the owner takes a deliberate second look;
 - the reproduction test and a regression check of the critical path;
 - a minimal record: incident link, reason, scope check, what ran;
 - acceptance of this version by the decision owner, or by the on-call authority the project names for incidents. Evidence still covers the reach; only its depth is deferred.
@@ -151,6 +151,7 @@ The models, agent tooling, instructions, and settings the flow relies on are par
 
 Which code and data may reach which AI tools is decided per environment and category. Defaults that hold everywhere:
 
+- **A request covers the repository it concerns.** Someone who may work on a repository and asks an approved agent to change it clears its code and history for that agent, unless a rule says otherwise. Asking again for every fix protects nothing and trains people to click yes. Other repositories, remote logs and other tools need their own decision.
 - **Only data cleared for a tool reaches it.** Confidential code, personal data, and security findings each have their own rules; vulnerability fixes and incidents need the strictest.
 - **As little as the question needs.** Give agents filtered or masked excerpts, not whole log streams or databases.
 - **Stored traces inherit the data's rules.** A [full trace](08-ai-test-runs.md#full-trace-for-every-run) or incident transcript holds whatever the agent saw, so it is stored and deleted under that data's rules.

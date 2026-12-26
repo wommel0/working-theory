@@ -13,7 +13,7 @@ Use the same reading order in the team's shared tools. A five-line [wording fix]
 | Intent | Why does it matter, what will change, how will we know it worked? | Ticket, example, test, Sketchbook |
 | Scope | What actually changed, what relies on it, who set the constraints and why? | Diff, artifact comparison, contract, design decision |
 | Current state | Where can I safely resume, what is blocked and who can act next? Which proposals still need a decision? | Shared branch, draft PR, deployment state |
-| Evidence | Which checks matter, what ran on this version, what did reviewers see and what remains uncertain? | CI results, QA report, review threads |
+| Evidence | Which checks matter, what ran on this version, who reviewed it (a person, the owner, AI only or nobody), what did they see and what remains uncertain? | CI results, QA report, review threads |
 | Decision | Who accepted which version and risk, what follows and how will it be released or recovered? | Approval, policy, release plan, follow-up |
 
 One sentence or link can cover a section. A field in the host counts. Use a stable label when people or tools look it up. Pending, failed, blocked, skipped and unknown are distinct from passed. Say explicitly when a decision is still pending.

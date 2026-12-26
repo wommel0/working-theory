@@ -6,6 +6,14 @@ Two people on the same team can work quite differently. One wants a plan, explan
 
 Sometimes the order matters. Checking where data may go after sending it is too late. Coordinating a breaking change after a consumer has deployed can be too late too. Keep the sequence where it prevents harm or fulfils a binding obligation.
 
+## Why it is called a working theory
+
+In 1985 Peter Naur described [programming as theory building](https://pages.cs.wisc.edu/~remzi/Naur.pdf). What matters most about a program is the understanding its people share. They can explain why it is the way it is, and judge how it can change. Code and documents carry only part of that.
+
+Agents make the gap easier to miss, because code can now arrive faster than understanding. Margaret-Anne Storey calls the two losses [cognitive debt and intent debt](https://arxiv.org/abs/2603.22106): a team no longer shares an understanding of its system, or the reasons were never written down. Tests can pass in both cases.
+
+This guide works on both. The [Working](proof/04-working.md) keeps intent and decisions. [Explaining it back](proof/01-flow.md#explain-it-back) shows whether someone still understands the result. A generated summary can help with either, but it can't do the understanding.
+
 ## What carries authority
 
 | Kind | How to recognize it | Example |
@@ -27,6 +35,19 @@ In a small team the same people may hold all three responsibilities. In a larger
 | **Individual** | Choose the working method, amount of AI help, personal prompts and when to ask for coaching. Keep work understandable and raise conflicts or gaps. | Colleagues using other methods under the same rules. |
 
 For example, the organization requires an independent production approval tied to what ships. One team uses a release approval covering a batch of image digests. Another uses a peer approval tied to one immutable build where policy permits. Both can show who approved what. Neither needs to prescribe how developers prompt their agents. If the policy specifies a particular sign-off, the team implements it or takes a proposed alternative to its owner.
+
+## Choose a route
+
+Pick the lightest way of working that still answers the open questions. Change it when the work shows something new.
+
+| Situation | Try |
+|---|---|
+| Small and clear, such as a simple bug or a few dependency updates | Change it, check it, and let the commit or PR be the record |
+| Clear, with more reach or several parts | [Proof](proof/README.md), with the practices that fit the risk |
+| Open what to build, or something people must try before they can judge it | [Sketch](sketch/README.md) first, then Proof for what holds |
+| Nothing exists yet | Settle the purpose, the decision owner and data clearance. Then sketch the most important open question. |
+
+Size alone doesn't decide. A one-line configuration change can need a staged rollout, and a large refactoring with a clear goal needs no sketch. Ask what is still undecided, how far the effect reaches and [how finished](proof/05-profiles.md#how-finished-it-has-to-be) the result has to be.
 
 ## Personal preferences
 
